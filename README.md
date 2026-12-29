@@ -29,8 +29,13 @@ Source incident counts add to more than the total because an incident reported b
 - `data/incidents-india.jsonl`: the subset with `indiaRelated` set to true, in the same order. 440 lines.
 - `data/incidents-major-0001.jsonl` and `data/incidents-major-0002.jsonl`: the subset with `major` set to true, in the same order, split into two parts for GitHub push size limits. 6,920 lines in total. This replaces the single `data/incidents-major.jsonl` file from the first export, which no longer fits in one push.
 - `data/sources.json`: the three tracked sources, archive counts, and the export date.
+- `scripts/validate_archive.py`: dependency-free checks for the export, source counts, and derived subsets. GitHub Actions runs it on pushes and pull requests.
 - `docs/coverage-report.md`: how the historical backfill was built, route by route, with its limits. It covers the @DarkWebInformer and @haveibeenpwned backfill; the BleepingComputer sweep is summarised under Coverage above.
 - `docs/historical-india-list.md`: the historical India related incidents as a readable list, from the backfill before BleepingComputer was added.
+
+## Validation
+
+Run `python3 scripts/validate_archive.py` to check the primary JSONL files, source and archive counts, record ordering and IDs, and the major and India subsets. The same check runs in GitHub Actions for pushes and pull requests.
 
 ## Fields
 
@@ -49,10 +54,10 @@ Each incident object carries the fields exactly as returned by the archive:
 - `reportedAt`: date the incident was reported, or a date and time when `reportedHasTime` is true. For Have I Been Pwned records this is the date the breach was added to the catalog.
 - `reportedHasTime`: true when `reportedAt` includes a time.
 - `breachDate`: breach month as `YYYY-MM` where known, mainly for Have I Been Pwned records, or null.
-- `sourceHandle`: the tracked handle the record came from.
-- `sourceProfileUrl`: profile URL of that handle.
+- `sourceHandle`: the tracked source handle or catalog. For Have I Been Pwned records, the incident comes from the HIBP breach catalog and the handle identifies its tracked account.
+- `sourceProfileUrl`: profile or site URL for the tracked source, not necessarily the incident's original publication.
 - `sourcePostUrl`: direct post URL where one was captured, or null. Null means no direct link was captured. No post URL has been invented.
-- `referenceUrl`: supporting reference link where available, such as a DarkWebInformer article, a BleepingComputer article, a mirror post, or a Have I Been Pwned breach page, or null.
+- `referenceUrl`: incident reference where available, such as a DarkWebInformer article, a BleepingComputer article, a mirror post, or a Have I Been Pwned breach page, or null.
 - `alsoReportedBy`: other tracked handles that reported the same incident.
 - `archivedAt`: when the record was added to the archive.
 - `updatedAt`: when the record was last updated in the archive.
