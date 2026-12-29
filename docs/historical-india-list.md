@@ -1,0 +1,409 @@
+# Historical India related incidents, combined
+
+Payload rows: 216 (Have I Been Pwned 38, DarkWebInformer blog 103, mirrors 75). The archive India related count verified through dashboard actions is 212; the difference is cross-source deduplication and merges at import. One summary list only, no individual notifications.
+
+- 2015-04-27T11:21:59Z | Telecom Regulatory Authority of India | Have I Been Pwned catalog | verified | scale: 107,776 HIBP accounts | major: True | Domain trai.gov.in is an Indian domain | https://haveibeenpwned.com/Breach/TRAI
+- 2017-09-04T21:06:46Z | Zomato | Have I Been Pwned catalog | verified | scale: 16,472,873 HIBP accounts | major: True | Known Indian brand Zomato on a .com domain, description does not state India | https://haveibeenpwned.com/Breach/Zomato
+- 2018-07-01T07:17:02Z | Gaadi | Have I Been Pwned catalog | verified | scale: 4,261,179 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/Gaadi
+- 2018-07-04T23:15:57Z | Yatra | Have I Been Pwned catalog | verified | scale: 5,033,997 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/Yatra
+- 2018-09-10T12:27:19Z | FreshMenu | Have I Been Pwned catalog | verified | scale: 110,355 HIBP accounts | major: False | Description describes the organisation with "India-based" | https://haveibeenpwned.com/Breach/FreshMenu
+- 2018-09-28T01:34:56Z | Digimon | Have I Been Pwned catalog | verified | scale: 7,687,679 HIBP accounts | major: True | Domain digimon.co.in is an Indian domain | https://haveibeenpwned.com/Breach/Digimon
+- 2018-12-09T22:40:51Z | Hub4Tech | Have I Been Pwned catalog | verified | scale: 36,916 HIBP accounts | major: False | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/Hub4Tech
+- 2019-11-01T05:13:40Z | Vedantu | Have I Been Pwned catalog | verified | scale: 686,899 HIBP accounts | major: False | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/Vedantu
+- 2020-01-10T19:13:39Z | Indian Railways | Have I Been Pwned catalog | verified | scale: 583,377 HIBP accounts | major: True | Domain indianrails.in is an Indian domain | https://haveibeenpwned.com/Breach/IndianRailways
+- 2020-01-28T10:50:00Z | DailyObjects | Have I Been Pwned catalog | verified | scale: 464,260 HIBP accounts | major: False | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/DailyObjects
+- 2020-03-24T07:21:44Z | PropTiger | Have I Been Pwned catalog | verified | scale: 2,156,921 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/PropTiger
+- 2020-05-04T23:25:28Z | Elanic | Have I Been Pwned catalog | verified | scale: 2,325,283 HIBP accounts | major: True | Domain elanic.in is an Indian domain | https://haveibeenpwned.com/Breach/Elanic
+- 2020-06-05T02:57:26Z | Zoomcar | Have I Been Pwned catalog | verified | scale: 3,589,795 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/Zoomcar
+- 2020-07-29T04:38:23Z | Dunzo | Have I Been Pwned catalog | verified | scale: 3,465,259 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/Dunzo
+- 2021-04-26T04:00:10Z | bigbasket | Have I Been Pwned catalog | verified | scale: 24,500,011 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/bigbasket
+- 2021-05-13T00:08:20Z | WedMeGood | Have I Been Pwned catalog | verified | scale: 1,306,723 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/WedMeGood
+- 2021-05-21T04:44:18Z | IIMJobs | Have I Been Pwned catalog | verified | scale: 4,216,063 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/IIMJobs
+- 2021-05-22T01:46:59Z | Livpure | Have I Been Pwned catalog | verified | scale: 269,552 HIBP accounts | major: False | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/Livpure
+- 2021-05-22T22:37:30Z | Moneycontrol | Have I Been Pwned catalog | verified | scale: 762,874 HIBP accounts | major: False | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/Moneycontrol
+- 2021-06-03T02:18:39Z | Domino's India | Have I Been Pwned catalog | verified | scale: 22,527,655 HIBP accounts | major: True | Domain dominos.co.in is an Indian domain | https://haveibeenpwned.com/Breach/DominosIndia
+- 2021-08-27T05:33:29Z | IndiaMART | Have I Been Pwned catalog | verified | scale: 20,154,583 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/IndiaMART
+- 2022-01-15T02:58:39Z | Aditya Birla Fashion and Retail | Have I Been Pwned catalog | verified | scale: 5,470,063 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/ABFRL
+- 2022-01-19T03:29:03Z | Upstox | Have I Been Pwned catalog | verified | scale: 111,002 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/Upstox
+- 2022-07-03T23:41:38Z | Bookchor | Have I Been Pwned catalog | verified | scale: 498,297 HIBP accounts | major: False | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/Bookchor
+- 2022-07-26T23:17:02Z | Paytm | Have I Been Pwned catalog | fabricated | scale: 3,395,101 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/Paytm
+- 2023-03-05T07:35:48Z | LBB | Have I Been Pwned catalog | verified | scale: 39,288 HIBP accounts | major: False | Domain lbb.in is an Indian domain | https://haveibeenpwned.com/Breach/LBB
+- 2023-03-11T03:00:06Z | HDB Financial Services | Have I Been Pwned catalog | verified | scale: 1,658,750 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/HDBFinancialServices
+- 2023-05-10T22:36:01Z | RentoMojo | Have I Been Pwned catalog | verified | scale: 2,185,697 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/RentoMojo
+- 2023-11-05T23:05:37Z | GamingMonk | Have I Been Pwned catalog | verified | scale: 654,510 HIBP accounts | major: False | Description describes the organisation with "India's" | https://haveibeenpwned.com/Breach/GamingMonk
+- 2023-12-05T07:17:53Z | RailYatri | Have I Been Pwned catalog | verified | scale: 23,209,732 HIBP accounts | major: True | Domain railyatri.in is an Indian domain | https://haveibeenpwned.com/Breach/RailYatri
+- 2023-12-09T02:19:40Z | Gemplex | Have I Been Pwned catalog | verified | scale: 4,563,166 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/Gemplex
+- 2024-01-12T09:34:25Z | Hathway | Have I Been Pwned catalog | verified | scale: 4,670,080 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/Hathway
+- 2024-03-12T05:09:11Z | Misattributed Flipkart Data | Have I Been Pwned catalog | unverified | scale: 552,094 HIBP accounts | major: False | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/Flipkart
+- 2024-04-08T08:33:44Z | boAt | Have I Been Pwned catalog | verified | scale: 7,528,985 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/boAt
+- 2024-05-04 | MAJOR BREACH🚨Notorious threat actor, @EquationCorp , has | DarkWebInformer Mastodon mirror | alleged | scale: 300k lines claimed | major: True | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/112385134381205604
+- 2024-05-09 | Indian Stock Exchange | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: True | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/112411311171867930
+- 2024-07-19 | Telecommunications consultants India Limited (TCIL) | DarkWebInformer blog | claim | scale: 2TB claimed | major: True | Title mentions India in an incident context | https://darkwebinformer.com/a-threat-actor-claims-to-have-stolen-2tb-from-telecommunications-consultants-india-limited-tcil/
+- 2024-07-20 | selling 780 million Indian Aadhaar cards | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-780-million-indian-aadhaar-cards/
+- 2024-08-05 | Indian Government Rupashree Prakalpa | DarkWebInformer blog | alleged | scale: not stated | major: True | Title mentions Indian in an incident context | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-data-belonging-to-indian-government-rupashree-prakalpa/
+- 2024-08-10 | Icici Bank eToll/Fastag | DarkWebInformer blog | alleged | scale: not stated | major: True | Indian organisation named in title: Icici Bank | https://darkwebinformer.com/a-threat-actor-has-allegedly-leaked-the-icici-bank-etoll-fastag-database/
+- 2024-08-12 | an Unknown India Company | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-rdp-access-to-an-unknown-india-company/
+- 2024-08-14 | TengkorakCyberCrew Has Mass Defaced Mulitple India Websites | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/tengkorakcybercrew-has-mass-defaced-mulitple-india-websites/
+- 2024-08-20 | an Unknown Indian Organization | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/a-threat-actor-allegedly-is-selling-access-to-an-unknown-indian-organization/
+- 2024-08-23 | Chandigarh Group of Colleges | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions Chandigarh in an incident context | https://darkwebinformer.com/sylhet-gang-sg-allegedly-defaced-the-website-of-chandigarh-group-of-colleges/
+- 2024-08-25 | Selling the Remaining Angel One Users Data | DarkWebInformer blog | alleged | scale: not stated | major: False | Indian organisation named in title: Angel One | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-the-remaining-angel-one-users-data/
+- 2024-08-27 | THE ANONYMOUS BANGLADESH Defaced 21 Different India Websites | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/the-anonymous-bangladesh-defaced-21-different-india-websites/
+- 2024-08-30 | Access to Unidentified Educational Service Provider in India | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/alleged-sale-of-access-to-unidentified-educational-service-provider-in-india/
+- 2024-09-01 | Government of National Capital Territory of Delhi | DarkWebInformer blog | unverified | scale: not stated | major: True | Title mentions Delhi in an incident context | https://darkwebinformer.com/cyb3r-st0rm-targeted-the-website-of-government-of-national-capital-territory-of-delhi/
+- 2024-09-02 | Indian Health Service | DarkWebInformer blog | unverified | scale: not stated | major: True | Title mentions Indian in an incident context | https://darkwebinformer.com/anonymous-guys-targeted-the-website-of-indian-health-service/
+- 2024-09-04 | Anonymous Guys Targeted Several Government Websites of India | DarkWebInformer blog | unverified | scale: not stated | major: True | Title mentions India in an incident context | https://darkwebinformer.com/anonymous-guys-targeted-several-government-websites-of-india/
+- 2024-09-04 | THE ANON 69 Have Defaced Multiple Indian Websites | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/the-anon-69-have-defaced-multiple-indian-websites/
+- 2024-09-04 | Unidentified Shop in India | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-full-access-to-an-unidentified-shop-in-india/
+- 2024-09-07 | Has Leaked the Database to Indian Academy of Pediatrics | DarkWebInformer blog | alleged | scale: 38k members claimed | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/a-threat-actor-allegedly-has-leaked-the-database-to-indian-academy-of-pediatrics/
+- 2024-09-08 | Reportedly Selling Indian Business Vendor Lead Data | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/a-threat-actor-is-reportedly-selling-indian-business-vendor-lead-data/
+- 2024-09-14 | Cadd centre ghaziabad | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions ghaziabad in an incident context | https://darkwebinformer.com/anonym-us-targeted-the-website-of-cadd-centre-ghaziabad-2/
+- 2024-09-16 | THE ANONYMOUS BANGLADESH Defaced Multiple Indian Websites | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/the-anonymous-bangladesh-defaced-multiple-indian-websites/
+- 2024-09-17 | Unidentified Indian Company | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-vpn-access-to-an-unidentified-indian-company/
+- 2024-09-20 | Indian Citizens | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/a-threat-actor-allegedly-leaked-data-of-indian-citizens/
+- 2024-09-20 | Selling 393K Lines of India Student Data | DarkWebInformer blog | alleged | scale: 393K Lines claimed | major: False | Title mentions India in an incident context | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-393k-lines-of-india-student-data/
+- 2024-09-24 | is Selling a Database of an Unidentified Indian Communication and Development Company | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/a-threat-actor-allegedly-is-selling-a-database-of-an-unidentified-indian-communication-and-development-company/
+- 2024-09-27 | Mumbai Custom | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions Mumbai in an incident context | https://darkwebinformer.com/bangladesh-civilian-force-targeted-the-website-of-mumbai-custom/
+- 2024-09-29 | Punjab Dairy Products | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions Punjab in an incident context | https://darkwebinformer.com/violent-cyber-force-defaced-the-website-of-punjab-dairy-products/
+- 2024-10-04 | Power Grid Corporation of India Limited | DarkWebInformer blog | unverified | scale: not stated | major: True | Title mentions India in an incident context | https://darkwebinformer.com/radnet64-targeted-the-website-of-power-grid-corporation-of-india-limited/
+- 2024-10-05 | Connect Aastro | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/113255177693594897
+- 2024-10-05 | Family Lawyers | DarkWebInformer Mastodon mirror | unverified | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/113255301634993892
+- 2024-10-05 | Montfort School Delhi | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/113255216098294274
+- 2024-10-06 | Nusantara has Allegedly Leaked Multiple Indian Companies | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/nusantara-has-allegedly-leaked-multiple-indian-companies/
+- 2024-10-08 | an Unidentified Technological Company in India | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/a-threat-actor-is-selling-access-to-an-unidentified-technological-company-in-india/
+- 2024-10-08 | has Leaked Access to Practice Management Software for CA Practitioners & CA Firms # DarkWeb # Data # Breach | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/113272276749179823
+- 2024-10-09 | QuizTarget | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/113279419871937481
+- 2024-10-11 | Level SuperMind | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/113289283035069294
+- 2024-10-12 | Selling TATA AIG data | DarkWebInformer blog | alleged | scale: not stated | major: False | Indian organisation named in title: TATA AIG | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-tata-aig-data/
+- 2024-10-13 | Leaked Odisha Medical Services Association Database | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions Odisha in an incident context | https://darkwebinformer.com/a-threat-actor-allegedly-leaked-odisha-medical-services-association-database/
+- 2024-10-13 | has Leaked Over 50 Indian Databases | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/a-threat-actor-allegedly-has-leaked-over-50-indian-databases/
+- 2024-10-15 | All India Council for Technical Education | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/dxploit-targeted-the-website-of-all-india-council-for-technical-education/
+- 2024-10-16 | ALL INDIA COMPUTER TECHNOLOGY AND VOCATIONAL COUNCIL | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions INDIA in an incident context | https://darkwebinformer.com/ddos-team-anonymous-defaced-the-website-of-all-india-computer-technology-and-vocational-council/
+- 2024-10-16 | Government Portal of India | DarkWebInformer blog | alleged | scale: not stated | major: True | Title mentions India in an incident context | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-admin-access-to-government-portal-of-india/
+- 2024-10-16 | Selling Email Panel Access of the Indian Government | DarkWebInformer blog | alleged | scale: not stated | major: True | Title mentions Indian in an incident context | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-email-panel-access-of-the-indian-government/
+- 2024-10-16 | University of Mumbai | DarkWebInformer blog | alleged | scale: not stated | major: True | Title mentions Mumbai in an incident context | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-phpmyadmin-access-to-the-university-of-mumbai/
+- 2024-10-19 | Leaked Company Registration Data from India | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/a-threat-actor-allegedly-leaked-company-registration-data-from-india/
+- 2024-10-22 | Indian Oil Corp Limited | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/al-ahad-targeted-the-website-of-indian-oil-corp-limited/
+- 2024-10-22 | Indian Teachers | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/113352978286086499
+- 2024-10-22 | RESERVE BANK OF INDIA | DarkWebInformer blog | unverified | scale: not stated | major: True | Title mentions INDIA in an incident context | https://darkwebinformer.com/al-ahad-targeted-the-website-of-reserve-bank-of-india/
+- 2024-10-23 | Odisha Tax Advocates | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions Odisha in an incident context | https://darkwebinformer.com/garuda-hacktivist-defaced-the-website-of-odisha-tax-advocates/
+- 2024-10-24 | Gift Gallery Kanpur | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions Kanpur in an incident context | https://darkwebinformer.com/voltactivist-defaced-the-website-of-gift-gallery-kanpur/
+- 2024-10-24 | India | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/al-ahad-targeted-multiple-websites-in-india/
+- 2024-10-24 | Manipal Hospitals | DarkWebInformer blog | alleged | scale: not stated | major: True | Title mentions Manipal in an incident context | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-the-database-to-manipal-hospitals/
+- 2024-10-24 | Selling Insurance Data from the Life Insurance Corporation of India | DarkWebInformer blog | alleged | scale: not stated | major: True | Title mentions India in an incident context | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-insurance-data-from-the-life-insurance-corporation-of-india/
+- 2024-10-24 | Unidentified Organizations in India and UAE | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/darkraas-allegedly-is-selling-access-to-unidentified-organizations-in-india-and-uae/
+- 2024-10-28 | Reliance Health | DarkWebInformer blog | alleged | scale: not stated | major: True | Indian organisation named in title: Reliance Health | https://darkwebinformer.com/unicornlover67-allegedly-leaked-data-of-reliance-health/
+- 2024-10-29 | STUDY IN INDIA | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions INDIA in an incident context | https://darkwebinformer.com/the-stone-force-defaced-the-website-of-study-in-india/
+- 2024-10-31 | TEAM HTR Targeted Multiple Indian Government Websites | DarkWebInformer blog | unverified | scale: not stated | major: True | Title mentions Indian in an incident context | https://darkwebinformer.com/team-htr-targeted-multiple-indian-government-websites/
+- 2024-11-01 | Indian Architects | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/a-threat-actor-has-allegedly-leaked-data-of-indian-architects/
+- 2024-11-05 | Dell India Portal | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-data-of-the-dell-india-portal/
+- 2024-11-08 | Maruti Suzuki | DarkWebInformer blog | alleged | scale: not stated | major: False | Indian organisation named in title: Maruti Suzuki | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-the-data-of-maruti-suzuki/
+- 2024-11-14 | Ahmedabad Institute of Technology | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions Ahmedabad in an incident context | https://darkwebinformer.com/a-threat-actor-has-allegedly-leaked-the-data-of-ahmedabad-institute-of-technology/
+- 2024-11-17 | NCR Bank India | DarkWebInformer blog | alleged | scale: not stated | major: True | Title mentions India in an incident context | https://darkwebinformer.com/a-threat-actor-has-allegedly-leaked-data-of-ncr-bank-india/
+- 2024-11-18 | Agriculture Department of Tamil Nadu | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions Tamil Nadu in an incident context | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-data-of-agriculture-department-of-tamil-nadu/
+- 2024-11-18 | Government of Tamil Nadu | DarkWebInformer blog | alleged | scale: not stated | major: True | Title mentions Tamil Nadu in an incident context | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-access-to-the-government-of-tamil-nadu/
+- 2024-11-18 | MIS Tamil Nadu | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions Tamil Nadu in an incident context | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-data-of-mis-tamil-nadu/
+- 2024-11-20 | Claiming to Sell Over 3 Million Records From Individuals in Punjab, Pakistan | DarkWebInformer blog | unverified | scale: 3 Million Records claimed | major: True | Title mentions Punjab in an incident context | https://darkwebinformer.com/a-threat-actor-is-claiming-to-sell-over-3-million-records-from-individuals-in-punjab-pakistan/
+- 2024-11-20 | Royal Thai Consulate-General in Chennai | DarkWebInformer blog | claim | scale: not stated | major: False | Title mentions Chennai in an incident context | https://darkwebinformer.com/a-threat-actor-claims-to-have-leaked-the-data-of-royal-thai-consulate-general-in-chennai/
+- 2024-11-26 | Naptha Petro Cool looking Duck by the way! | DarkWebInformer Bluesky mirror | claim | scale: not stated | major: False | India signal in the mirror post headline | https://bsky.app/profile/darkwebinformer.com/post/3lbucc6xt2c2t
+- 2024-11-27 | Claims to have Leaked Access of FoodTango darkwebinformer.com/a-threat-act... | DarkWebInformer Bluesky mirror | claim | scale: not stated | major: False | India signal in the mirror post headline | https://bsky.app/profile/darkwebinformer.com/post/3lbwv3r576k2g
+- 2024-11-28 | SBI Mutual Fund | DarkWebInformer blog | alleged | scale: not stated | major: True | Indian organisation named in title: SBI Mutual Fund | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-data-of-sbi-mutual-fund/
+- 2024-11-29 | HDFC life | DarkWebInformer blog | alleged | scale: not stated | major: False | Indian organisation named in title: HDFC | https://darkwebinformer.com/a-threat-actor-is-allegedly-selling-the-data-of-hdfc-life-for-150-000-usdt/
+- 2024-12-02 | r57 Claims to have Leaked beseem[.]in darkwebinformer.com/r57-claims-t... | DarkWebInformer Bluesky mirror | claim | scale: not stated | major: False | India signal in the mirror post headline | https://bsky.app/profile/darkwebinformer.com/post/3lcebiazjwc22
+- 2024-12-03 | White Leaf Entertainment Media 📝The threat group alleges they have defaced the website of White Leaf Entertainment Media Pvt Ltd | DarkWebInformer Mastodon mirror | unverified | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/113591075862564963
+- 2024-12-03 | an Unidentified Table Reservation and Restaurant Payment Platform in India and Dubai | DarkWebInformer blog | unverified | scale: not stated | major: True | Title mentions India in an incident context | https://darkwebinformer.com/a-threat-actor-is-selling-access-to-an-unidentified-table-reservation-and-restaurant-payment-platform-in-india-and-dubai/
+- 2024-12-05 | Unidentified Indian Advertising and Marketing Company | DarkWebInformer blog | claim | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/a-threat-actor-claims-to-be-selling-vpn-access-to-an-unidentified-indian-advertising-and-marketing-company/
+- 2024-12-05 | an Unidentified Organization in India | DarkWebInformer blog | claim | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/a-threat-actor-claims-to-be-selling-rdp-access-to-an-unidentified-organization-in-india/
+- 2024-12-06 | CCL PRODUCTS (INDIA) LIMITED | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions INDIA in an incident context | https://darkwebinformer.com/a-threat-actor-allegedly-leaked-the-data-of-ccl-products-india-limited/
+- 2024-12-06 | India Post | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/al-ahad-targeted-the-website-of-india-post/
+- 2024-12-06 | Signzy darkwebinformer | DarkWebInformer Bluesky mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://bsky.app/profile/darkwebinformer.com/post/3lcnmwblesc2o
+- 2024-12-14 | an Unidentified Investment Company of India | DarkWebInformer blog | claim | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/a-threat-actor-claims-to-be-selling-admin-access-to-an-unidentified-investment-company-of-india/
+- 2024-12-15 | DELHI PUBLIC PRIMARY SCHOOL ITARSI | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions DELHI in an incident context | https://darkwebinformer.com/a-threat-actor-allegedly-leaked-the-data-of-delhi-public-primary-school-itarsi/
+- 2024-12-18 | an Unidentified Indian Technology Company | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/ghna-is-allegedly-selling-access-to-an-unidentified-indian-technology-company/
+- 2024-12-19 | a Unidentified Retail Company in India | DarkWebInformer blog | claim | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/dni-claims-to-be-selling-rdp-access-of-a-unidentified-retail-company-in-india/
+- 2024-12-23 | INDIAN VOTER CARD 🛡 Victim Country | DarkWebInformer Mastodon mirror | alleged | scale: 7 million rows claimed | major: True | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/113703280920450603
+- 2024-12-23 | Vibrant Gujarat Industrial Directory | DarkWebInformer blog | claim | scale: not stated | major: False | Title mentions Gujarat in an incident context | https://darkwebinformer.com/x0frankenstein-claims-to-have-leaked-the-data-of-vibrant-gujarat-industrial-directory/
+- 2024-12-27 | Claims to have Leaked Access to Multiple Companies | DarkWebInformer Bluesky mirror | claim | scale: not stated | major: False | India signal in the mirror post headline | https://bsky.app/profile/darkwebinformer.com/post/3lecindact22n
+- 2024-12-27 | Claims to have Leaked Access to Multiple Companies | DarkWebInformer Mastodon mirror | claim | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/113725925568034729
+- 2024-12-27 | Suno India | DarkWebInformer blog | claim | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/lordvoldemort-claims-to-have-leaked-the-data-of-suno-india/
+- 2025-01-13 | Claiming to Sell S3 Access of Multiple Indian Companies with Data Totaling 22+ TB | DarkWebInformer blog | unverified | scale: 22+ TB claimed | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/a-threat-actor-is-claiming-to-sell-s3-access-of-multiple-indian-companies-with-data-totaling-22-tb/
+- 2025-01-14 | an Unidentified Indian APK and Software Studio | DarkWebInformer blog | claim | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/a-threat-actor-claims-to-be-selling-access-to-an-unidentified-indian-apk-and-software-studio/
+- 2025-01-16 | India | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/d6x-defaced-multiple-websites-in-india/
+- 2025-01-24 | an Unidentified WordPress Store in India | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/a-threat-actor-is-selling-access-to-an-unidentified-wordpress-store-in-india/
+- 2025-01-27 | ONE Thousand and ONE Defaced Six Different Indian Websites | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/one-thousand-and-one-defaced-six-different-indian-websites/
+- 2025-01-30 | an Unidentified Indian NEET Tuition Centre | DarkWebInformer blog | claim | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/a-threat-actor-claims-to-be-selling-data-of-an-unidentified-indian-neet-tuition-centre/
+- 2025-02-06 | Cement Corporation Of India Limited | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/rippersec-targeted-the-website-of-cement-corporation-of-india-limited/
+- 2025-02-06 | Tripadvisor India | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/rippersec-targeted-the-website-of-tripadvisor-india/
+- 2025-02-10 | India | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/learn-exploit-defaced-multiple-websites-in-india/
+- 2025-02-27 | Arinoz Technologies Pvt Ltd | DarkWebInformer blog | unverified | scale: not stated | major: False | Indian organisation named in title: Arinoz Technologies | https://darkwebinformer.com/eagle7-defaced-the-website-of-arinoz-technologies-pvt-ltd/
+- 2025-02-27 | BYD India Private Limited | DarkWebInformer blog | claim | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/a-threat-actor-claims-to-be-selling-admin-access-to-byd-india-private-limited/
+- 2025-02-27 | Indian Air Force | DarkWebInformer blog | unverified | scale: not stated | major: True | Title mentions Indian in an incident context | https://darkwebinformer.com/bangladesh-civilian-force-targeted-the-website-of-indian-air-force/
+- 2025-02-27 | Second Kart (India) | DarkWebInformer blog | claim | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/a-threat-actor-claims-to-have-leaked-the-data-of-second-kart-india/
+- 2025-03-04 | Tata Technologies | DarkWebInformer blog | unverified | scale: not stated | major: False | Indian organisation named in title: Tata Technologies | https://darkwebinformer.com/tata-technologies-has-fallen-victim-to-hunters-international-ransomware/
+- 2025-03-16 | Bizongo | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/114173130030992630
+- 2025-03-24 | Tata AIG General Insurance Company Limited | DarkWebInformer blog | alleged | scale: 340 GB claimed | major: True | Indian organisation named in title: Tata AIG | https://darkwebinformer.com/alleged-data-breach-of-tata-aig-general-insurance-company-limited/
+- 2025-03-28 | Alleged PetroERP India | DarkWebInformer Mastodon mirror | alleged | scale: 5.4M+ records claimed | major: True | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/114242074500072870
+- 2025-04-08 | Alleged Database Sale of eScanAV darkwebinformer.com/alleged-data... | DarkWebInformer Bluesky mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://bsky.app/profile/darkwebinformer.com/post/3lmcqlw4cz22j
+- 2025-04-08 | New Ransomware Group: Crypto24 DLS: Crypto24 names five victims: 🇨🇴 Iris Neofinanciera 🇪🇬 International Busines Service 🇮🇳 Technoforte softw | DarkWebInformer Mastodon mirror | unverified | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/114304189889164013
+- 2025-04-10 | 1️⃣ India - Banking Sector Access for Sale A threat actor is selling CRM access to an Indian banking organization: 🏢 ~6,000 employees | Reve | DarkWebInformer Mastodon mirror | unverified | scale: 6,000 employees claimed | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/114314572658059753
+- 2025-04-11 | 30TB Data For Sale - India’s Top Digital Lender A breach affecting a major Indian digital lending company (soon to IPO) is being sold on a d | DarkWebInformer Mastodon mirror | unverified | scale: 30TB claimed | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/114321122241470811
+- 2025-04-18 | Alleged Breach of Y-axis[.]com - 2M+ User Records from Indian Job Portal A threat actor claims to have breached Y-axis[.]com in April 2025 a | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/114359562490091184
+- 2025-04-21 | Data for Sale of ICICI Bank Saudi Arabia | DarkWebInformer blog | alleged | scale: not stated | major: True | Indian organisation named in title: ICICI Bank | https://darkwebinformer.com/alleged-data-for-sale-of-icici-bank-saudi-arabia/
+- 2025-04-22 | Razorpay Software Private Limited | DarkWebInformer blog | alleged | scale: not stated | major: False | Indian organisation named in title: Razorpay | https://darkwebinformer.com/alleged-data-sale-of-razorpay-software-private-limited/
+- 2025-04-23 | Indian User Credentials | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/alleged-data-leak-of-indian-user-credentials/
+- 2025-04-26 | Unidentified Indian Transport Sector Database | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/114406174523554879
+- 2025-05-01 | 6 Million Indian Personal Information | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/alleged-sale-of-6-million-indian-personal-information/
+- 2025-05-03 | Brain Cipher Ransomware Names Multiple Victims 🇺🇸 Central Puget Sound Regional Transit Authority 🇪🇸 Ruiz Re Correduría de Seguros S.L. | DarkWebInformer Bluesky mirror | unverified | scale: not stated | major: False | India signal in the mirror post headline | https://bsky.app/profile/darkwebinformer.com/post/3lobrkq5c5c22
+- 2025-05-03 | Brain Cipher Ransomware Names Multiple Victims 🇺🇸 Central Puget Sound Regional Transit Authority 🇪🇸 Ruiz Re Correduría de Seguros S.L. | DarkWebInformer Mastodon mirror | unverified | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/114444876760384563
+- 2025-05-16 | Passport Seva, Election Commission of India, and Indian Ministry of Corporate Affairs | DarkWebInformer Mastodon mirror | unverified | scale: not stated | major: True | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/114519203013242425
+- 2025-06-02 | Alleged Sale of Jammu & Kashmir Population Database Threat actor Jetimbek is offering a database containing records of 13.6 million individu | DarkWebInformer Bluesky mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://bsky.app/profile/darkwebinformer.com/post/3lqn277nwv22t
+- 2025-06-02 | Alleged Sale of Jammu & Kashmir Population Database Threat actor Jetimbek is offering a database containing records of 13.6 million individu | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/114614370234215392
+- 2025-06-09 | Vice President of India | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/rippersec-targeted-the-website-of-vice-president-of-india/
+- 2025-06-30 | Access to an Unidentified Major Indian Telecom Provider | DarkWebInformer blog | alleged | scale: not stated | major: True | Title mentions Indian in an incident context | https://darkwebinformer.com/alleged-sale-of-access-to-an-unidentified-major-indian-telecom-provider/
+- 2025-07-13T06:00:49Z | Omnicuris | Have I Been Pwned catalog | verified | scale: 215,298 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/Omnicuris
+- 2025-07-14 | ShareKhan | DarkWebInformer blog | alleged | scale: not stated | major: False | India flag in the article record | https://darkwebinformer.com/alleged-data-breach-of-sharekhan/
+- 2025-07-17 | Unauthorized Access to Indian Pharmaceutical Firm | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/alleged-sale-of-unauthorized-access-to-indian-pharmaceutical-firm/
+- 2025-07-21 | Hello Cake and The Lallantop 🇺🇸Hello Cake data compromised | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/114893101277983756
+- 2025-07-28 | Alleged Network Access Sale to an Unnamed Indian Corporation • Category: Initial Access • Threat Actor: warri0r • Forum: XSS • Network: Dark | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/114933407250024058
+- 2025-07-28 | V-Kool India | DarkWebInformer blog | unverified | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/indom1nus-targets-the-website-of-v-kool-india/
+- 2025-09-16 | Unauthorized Access to an Unidentified Fashion Store in India | DarkWebInformer blog | alleged | scale: not stated | major: False | Title mentions India in an incident context | https://darkwebinformer.com/alleged-sale-of-unauthorized-access-to-an-unidentified-fashion-store-in-india/
+- 2025-09-19 | Unolo | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115232446689772893
+- 2025-09-22 | Fortis Healthcare | DarkWebInformer blog | alleged | scale: 807K emails claimed | major: True | Indian organisation named in title: Fortis Healthcare | https://darkwebinformer.com/alleged-data-sale-of-fortis-healthcare/
+- 2025-09-23 | Root RCE Access to an Unidentified Indian Telecom Provider Revenue | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: True | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115254220624840262
+- 2025-09-24 | PARIVESH | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115259864257070721
+- 2025-09-26 | Holani Venture Capital Fund | DarkWebInformer blog | alleged | scale: 7 GB claimed | major: False | India flag in the article record | https://darkwebinformer.com/alleged-data-sale-of-holani-venture-capital-fund/
+- 2025-09-30 | Zeelab Pharmacy | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115293636898816959
+- 2025-10-01 | Adhunik Power & Natural Resources Limited | DarkWebInformer Mastodon mirror | unverified | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115299965121264908
+- 2025-10-06 | Gujarat Bank | DarkWebInformer blog | alleged | scale: 99,000 emails claimed | major: True | Title mentions Gujarat in an incident context | https://darkwebinformer.com/alleged-data-leak-of-gujarat-bank/
+- 2025-10-30 | Alleged SkoolBeep Source Code Leak 📌 India ▪️Industry: Education Technology ▪️Threat Actor: 888 ▪️Network: Clearnet, Dark Web 🧠 A threat act | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115463871728902348
+- 2025-11-13 | Cl0p Ransomware claims 10 victims 🇺🇸 AFL Global 🇺🇸 IntegraliFE 🇺🇸 Maritz 🇺🇸 Helixesg 🇺🇸 TPI Composites 🇺🇸 Fluke 🇯🇵 SATO Global 🇮🇳 Forbes Mar | DarkWebInformer Mastodon mirror | claim | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115543792442552211
+- 2025-11-17 | Claimed UPPCL Data Leak Includes Personal Details of 1.3M Users | DarkWebInformer Mastodon mirror | unverified | scale: 1.3M Users claimed | major: True | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115567625297356431
+- 2025-11-25 | NightSpire Ransomware Claims 3 Victims 🇪🇬 LAMAICA 🇮🇳 NONC 🇮🇳 Balkrishna Paper Mills Limited | DarkWebInformer Mastodon mirror | claim | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115611141363502736
+- 2025-12-09 | 5 more companies 🇮🇳 ToppersExam 🇺🇸 Althub.club 🇬🇧 TagDeal 🇹🇭 National Telecom (NT) 🇺🇸 Cetrix Technologies | DarkWebInformer Mastodon mirror | claim | scale: not stated | major: True | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115692317575590848
+- 2025-12-12 | Claimed data for sale to Tabsyst Enterprise Solutions LLP | DarkWebInformer Mastodon mirror | unverified | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115707539260284183
+- 2025-12-19 | Qilin Ransomware Claims 7 Victims 🇦🇷 Publicidad Sarmiento 🇩🇪 Melsing 🇺🇸 Maison Law 🇺🇸 The Genesis Group 🇨🇦 MG Chartered Professional Account | DarkWebInformer Mastodon mirror | claim | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115748210076173082
+- 2025-12-23 | Stovekraft User Database | DarkWebInformer blog | alleged | scale: 840,000 users claimed | major: False | India flag in the article record | https://darkwebinformer.com/alleged-data-sale-of-stovekraft-user-database/
+- 2025-12-29 | Over the recent holidays a former Coinbase customer service agent was arrested by Hyderabad Police in India, after being linked to a | DarkWebInformer Mastodon mirror | unverified | scale: not stated | major: True | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115804155293484038
+- 2026-01-03 | HCP Education | DarkWebInformer Mastodon mirror | unverified | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115832615078865997
+- 2026-01-08 | dumps stolen source code allegedly belonging to Rucha Engineers Pvt. | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115860307933692114
+- 2026-01-13 | Dire Wolf Ransomware Claims 3 Victims 🇺🇸 Chemsain Konsultant Sdn Bhd ▪️Stolen: 60GB 🇲🇾 Perdana Petroleum Berhad ▪️Stolen: 150GB 🇮🇳 Tepco-Gro | DarkWebInformer Mastodon mirror | claim | scale: 60GB claimed | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115890102564351954
+- 2026-01-17 | ASSA ABLOY India unit | DarkWebInformer Mastodon mirror | alleged | scale: 276,000 records claimed | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115912733153138673
+- 2026-01-19T17:33:46Z | Raaga | Have I Been Pwned catalog | verified | scale: 10,225,145 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/Raaga
+- 2026-01-21 | Sinobi Ransomware Claims 4 Victims 🇬🇧 Modernistic Garden & Pet Supply LTD 🇮🇳 Asian Heart Institute 🇺🇸 Bayside Dental 🇺🇸 ShuBee | DarkWebInformer Mastodon mirror | claim | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115935016696474242
+- 2026-01-22 | Yellow Slate Education data allegedly leaked 📌 India 🇮🇳 ▪️Type: Database Leak ▪️Threat actor: X0Frankenstein ▪️Records: 21,000+ ▪️Samples: Y | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115940283510715115
+- 2026-01-26 | TENGU Ransomware Claims 4 Victims 🇮🇩 Jakarta Nanyang School 🇰🇪 National Mining Corporation 🇮🇳 Prem Motors 🇨🇴 Disuelas JC SAS | DarkWebInformer Mastodon mirror | claim | scale: not stated | major: True | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115962479239368506
+- 2026-01-29 | Akira Ransomware Claims 8 Victims 🇮🇳 Bantry Bespoke Joinery, Murnane & O'Shea 🇺🇸 Crosslists Data 🇺🇸 Easypak iGlobal Services, Medenet 🇺🇸 MG  | DarkWebInformer Mastodon mirror | claim | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/115979989587306424
+- 2026-02-05 | Cl0p Ransomware Claims 11 Victims 🇮🇹 Labinf IT 🇺🇸 NG Attorneys 🇨🇦 Conwest 🇬🇧 Dukosi 🗺️Crowded Island 🇨🇦 Ideal Welders 🗺️ Strategic Objective | DarkWebInformer Mastodon mirror | claim | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/116019626556351721
+- 2026-02-06 | Indian IT Firm Leora Infotech | DarkWebInformer blog | alleged | scale: 35,000 records claimed | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/indian-it-firm-leora-infotech-allegedly-breached-35k-user-records-listed-for-sale/
+- 2026-02-10 | Cl0p Ransomware Claims 21 Victims 🇺🇸 ANS Tech Inc 🇺🇸 Hudson Executive 🇺🇸 IT Architects 🇺🇸 Proactive Medical 🇺🇸 Smith IP Services 🇫🇷 BE09 🇺🇸  | DarkWebInformer Mastodon mirror | claim | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/116047757768388064
+- 2026-06-22 | Indian Food Delivery App Deliware | DarkWebInformer blog | alleged | scale: 1,572 records claimed | major: False | Title mentions Indian in an incident context | https://darkwebinformer.com/indian-food-delivery-app-deliware-allegedly-breached-exposing-user-data-tokens-and-stripe-keys/
+- 2026-07-09 | TCS Asia dataset allegedly listed for sale A forum actor claims to be selling 400,000 lines of data tied to TCS Asia, with the listing point | DarkWebInformer Mastodon mirror | alleged | scale: 400,000 lines claimed | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/116890789581295651
+- 2026-07-10 | J-Gate source code allegedly leaked A forum actor claims to have breached J-Gate, an academic e-journal discovery platform, and stolen its s | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/116897834978298473
+- 2026-07-14 | Contaque source code allegedly leaked A forum actor claims to have breached Contaque and released source code allegedly stolen from the comp | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/116919526447302867
+- 2026-07-18 | PappyJoe patient data allegedly stolen for a $250,000 ransom A forum actor claims to have breached PappyJoe, an India-based healthcare techn | DarkWebInformer Mastodon mirror | alleged | scale: 413GB claimed | major: True | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/116941799544317551
+- 2026-07-21 | Four Indian schools using ClassWalla | DarkWebInformer Mastodon mirror | alleged | scale: 2,500 records claimed | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/116959852340247091
+- 2026-07-22 | Indian military UAV capabilities document allegedly leaked A forum actor claims to have leaked a document detailing unmanned aerial vehicle  | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: True | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/116960765868406536
+- 2026-07-28 | Nukkad Shops customer data allegedly offered for sale A forum actor claims to be selling customer data belonging to Nukkad Shops, an Indian  | DarkWebInformer Mastodon mirror | alleged | scale: 6.6 million records claimed | major: True | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/116998387011470222
+- 2026-08-05 | Extramarks source code and website backup allegedly leaked ⠀ A forum actor claims to have breached Extramarks, an Indian education technolog | DarkWebInformer Mastodon mirror | alleged | scale: 1.8GB claimed | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/117045170770067014
+- 2026-08-06 | Tit-Bit Foods data allegedly leaked following ransomware attack ⠀ A forum actor claims to have infected a computer belonging to Tit-Bit Food | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/117049554788936818
+- 2026-08-07 | Pulse Secure VPN access to major Indian financial services company allegedly offered for sale ⠀ A forum actor claims to be selling VPN acces | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: True | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/117055045056207950
+- 2026-08-16 | Informatics Global | DarkWebInformer Mastodon mirror | alleged | scale: 28.6M records claimed | major: True | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/117106322993674337
+- 2026-08-20 | University of Delhi database | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: True | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/117129173538170017
+- 2026-09-03 | FortiGate appliance credentials tied to multiple Indian IT companies allegedly offered for sale on a cybercrime forum ⠀ Multiple small and m | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/117207708481168807
+- 2026-09-16 | Initial Access: Multiple Corporate Environments A threat actor is advertising 10 access listings spanning organizations in Italy, the UK, U. | DarkWebInformer Mastodon mirror | unverified | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/117282485264817368
+- 2026-09-21 | Moneyboxx Finance source code allegedly leaked on a hacking forum Moneyboxx Finance is an Indian lender offering secured and unsecured busin | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/117306102442790380
+- 2026-09-25 | Data allegedly related to India’s Astra missile program offered for sale ⠀ The Astra is an air-to-air missile developed by India’s Defence R | DarkWebInformer Mastodon mirror | alleged | scale: 1 GB claimed | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/117332610692993476
+- 2026-10-03 | Tata Consultancy Services source code and credentials allegedly leaked online ⠀ 📌 # India 🇮🇳 ⠀ A post published on an underground forum clai | DarkWebInformer Mastodon mirror | alleged | scale: not stated | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/117379371996019216
+- 2026-10-07T03:45:31Z | Angel One | Have I Been Pwned catalog | verified | scale: 6,765,054 HIBP accounts | major: True | Domain angelone.in is an Indian domain | https://haveibeenpwned.com/Breach/AngelOne
+- 2026-10-10 | Uttar Pradesh Metro Rail Corporation Targeted in $15,000 Ransom Demand An actor representing the "Reze" ransomware group claims to have obta | DarkWebInformer Mastodon mirror | claim | scale: 5.9 MB claimed | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/117417546372178650
+- 2026-10-21 | State Bank of India investigates dark web exposure of customer records State Bank of India, the country’s largest lender, says it identified | DarkWebInformer Mastodon mirror | unverified | scale: 375,000 records claimed | major: True | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/117480015196541165
+- 2026-10-29 | Vijay Sales | DarkWebInformer Mastodon mirror | alleged | scale: 15,000 employees claimed | major: False | India signal in the mirror post headline | https://infosec.exchange/@DarkWebInformer/117524765071986305
+- 2026-11-20T03:44:54Z | Careers360 | Have I Been Pwned catalog | verified | scale: 3,609,421 HIBP accounts | major: True | Description describes the organisation with "Indian" | https://haveibeenpwned.com/Breach/Careers360
+
+## X extraction additions, September 2023 to December 2026
+
+Added 29 December 2026 from the signed-in X extraction and sweep. 184 India related payload records were extracted from the X payload files and are listed below by reported date. Some may already appear above from the blog, mirror or Have I Been Pwned routes, and deduplication merged them in the archive, so this section is an extraction record, not a count of new archive rows. The archive India related total verified on 29 December 2026 is 374. Known flag caveats: the Tiruvotriyur bundle merged against an identically named unnamed bundle without adding an India row, so it does not appear as its own archive row; the E and J Gallo Winery flag is a weak mention from an image; three January 2025 KINGSMAN INDIA defacements of Bangladeshi sites were flagged on the attacker name only and kept as extracted; a May 2025 D'Decor Exports sighting had no separate post ID and is not a record here; a June 2025 unnamed Indian telecom company deduplicated against an earlier identically named record; the July 2025 V-Kool post ID was not captured. Claims stay labelled as extracted and are not upgraded.
+
+- 2023-10-02 | Karam Chand Thapar and Bros Coal Sales | alleged | scale: $200,000 price shown in image | Indian company name Karam Chand Thapar and Bros
+- 2023-10-10 | National Health Mission, Uttar Pradesh | MAJOR | claim | Uttar Pradesh, India in post
+- 2023-10-26 | Versatile Card Technology Private Limited | alleged | Indian private limited company
+- 2023-11-04 | Infosys McCamish | MAJOR | alleged | Infosys is an Indian company
+- 2023-11-16 | Goodhope | MAJOR | alleged | Image states operations in Malaysia and India
+- 2023-11-17 | SheelaFoam | MAJOR | alleged | scale: 15 GB | Indian company Sheela Foam
+- 2023-11-22 | 7 victims including NSEIT Limited (BianLian) | MAJOR | alleged | NSEIT Limited, subsidiary of National Stock Exchange of India, named in image
+- 2023-11-28 | National Aerospace Laboratories | MAJOR | alleged | Indian government laboratory, nal.res.in in image
+- 2023-11-30 | Aurobindo | MAJOR | alleged | Indian pharmaceutical company Aurobindo
+- 2023-12-08 | denave.com | alleged | Denave India Pvt Ltd named in image
+- 2023-12-17 | E and J Gallo Winery | MAJOR | alleged | Image mentions Indian chief of security
+- 2023-12-20 | 3 unnamed victims | alleged | Image partly shows a Tiruvotriyur victim
+- 2024-01-10 | Indian Railways Institute of Mechanical and Electrical Engineering | MAJOR | alleged | Indian Railways institute named in post
+- 2024-01-22 | S&A Law Offices | alleged | India flag and Indian law firm
+- 2024-02-03 | 4 victims including Donear Industries, Akumin, Greenbox Loans and Commonwealth Capital | MAJOR | alleged | Donear Industries named in image, Indian textile company
+- 2024-02-03 | S and A Law Offices | alleged | India flag and Indian law firm
+- 2024-02-25 | Stormous victims including India entry | MAJOR | claim | India listed among victims in post image
+- 2024-03-14 | Ramdev Chemical Industries | claim | India flag and Indian company named in post
+- 2024-03-27 | Polycab | MAJOR | claim | scale: 500 GB claimed | India flag, Indian company named in post
+- 2024-03-31 | Shivaji College, Delhi University | claim | India flag, Delhi college named in post
+- 2024-04-01 | RJ | claim | scale: revenue $275.6M stated | India flag, rjcorp.in domain
+- 2024-04-05 | Casio Indian branch | MAJOR | claim | India in post text, Indian branch named
+- 2024-04-05 | Xpressbees | claim | scale: 95K users claimed | Indian company Xpressbees named
+- 2024-04-06 | boAt Lifestyle | MAJOR | claim | scale: 7,550,000 users claimed | India flag, Indian company named in post
+- 2024-04-14 | Leadsquared | MAJOR | claim | scale: 1.3 TB claimed | Indian company Leadsquared named
+- 2024-04-14 | Werize | claim | scale: 1.3 TB claimed | Indian company Werize named
+- 2024-04-21 | QuestApp | claim | India flag, Indian company named in post
+- 2024-04-22 | India Export Data | MAJOR | claim | India in post text
+- 2024-04-29 | Accountants General Odisha | MAJOR | claim | Odisha government office in India
+- 2024-05-03 | DBS Bank India | MAJOR | claim | DBS Bank India in post text
+- 2024-05-04 | IKF Finance | MAJOR | claim | Indian finance company
+- 2024-05-04 | Unnamed Indian university | alleged | Indian university in post text
+- 2024-05-15 | Punjab resident data | MAJOR | alleged | scale: 1 million claimed | Indian Punjab in post text
+- 2024-05-21 | Vana Vani Matriculation Higher Secondary School | alleged | Indian school, India flag in post
+- 2024-06-02 | Unnamed Indian database sale | alleged | scale: 1,000 XMR asking price | India flag in post
+- 2024-06-22 | Santa Softech Solutions | alleged | scale: 244 GB | India in post text
+- 2024-07-01 | LenDenClub | MAJOR | alleged | India in text
+- 2024-07-01 | National Portal of India | MAJOR | claim | india.gov.in and pmindia.gov.in
+- 2024-07-03 | Airtel India | MAJOR | alleged | scale: 375 million records | Airtel India in text
+- 2024-07-05 | Airtel India | MAJOR | denied | scale: 375 million records | Airtel India in text
+- 2024-07-07 | DigiVation Digital Solutions Pvt. Ltd | claim | scale: 98,693 lines | Mumbai, Maharashtra, India in text
+- 2024-07-18 | Piramal Group | MAJOR | alleged | scale: 628,000 records | Indian company in text
+- 2024-07-19 | Dettol India | claim | scale: 453,646 records | DettolIndia in text
+- 2024-07-19 | Telecommunications Consultants India Limited | MAJOR | claim | scale: 2 TB, $50,000 asking price | India in company name
+- 2024-08-13 | Unknown India company | alleged | India company in text
+- 2024-08-15 | Multiple India websites | claim | India websites in text
+- 2024-08-27 | 21 India websites | claim | scale: 21 websites | India websites in text
+- 2024-08-30 | Unidentified educational service provider | alleged | India in text
+- 2024-08-31 | Chattisgarh State government | MAJOR | claim | Chattisgarh State and India flag
+- 2024-08-31 | University Grants Commission | MAJOR | claim | India flag and Country India
+- 2024-09-01 | IndiaLoan | MAJOR | alleged | scale: 650,000 records | IndiaLoan in text
+- 2024-09-04 | Government websites | MAJOR | claim | India in text
+- 2024-09-05 | Unidentified shop | alleged | India in text
+- 2024-09-07 | Unidentified WooCommerce shop | alleged | India in text
+- 2024-09-20 | Dell Support India | MAJOR | alleged | scale: 340,000 records | India Dell in text
+- 2024-09-20 | India student data | alleged | scale: 393,000 lines | India student data in text
+- 2024-09-23 | India | claim | India named as target
+- 2024-10-05 | Power Grid Corporation of India Limited | MAJOR | claim | India in company name
+- 2024-10-08 | Unidentified technological company | alleged | India in text
+- 2024-10-15 | All India Council for Technical Education | MAJOR | claim | India flag and aicte-india.org
+- 2024-10-16 | All India Computer Technology and Vocational Council | claim | All India in name
+- 2024-10-16 | Government Portal of India | MAJOR | alleged | India flag and India in text
+- 2024-10-19 | Company registration data | alleged | India flag and India in text
+- 2024-10-22 | Reserve Bank of India | MAJOR | claim | India flag and Reserve Bank of India
+- 2024-10-24 | Life Insurance Corporation of India | MAJOR | alleged | India in company name
+- 2024-10-24 | Multiple websites | claim | India flag and India in text
+- 2024-10-24 | Unidentified organisations | alleged | India and UAE in text
+- 2024-10-29 | Study in India | claim | India flag and Study in India
+- 2024-11-01 | Indian Architects | alleged | scale: 5,876 architects | Indian Architects in text
+- 2024-11-05 | Canada | claim | Anonymous India in text
+- 2024-11-05 | Dell India Portal | MAJOR | alleged | scale: 200,000 HTML files | India flag and Dell India
+- 2024-11-06 | Noida Metro | MAJOR | alleged | Noida and India flag
+- 2024-11-15 | BluMed | MAJOR | alleged | India flag
+- 2024-11-17 | National Cyber Security Reference Bank | MAJOR | alleged | India flag
+- 2024-11-20 | Multiple websites | claim | India flag and India in text
+- 2024-12-19 | Unnamed India retail company | alleged | India retail company in text
+- 2024-12-23 | Indian voter card data | MAJOR | alleged | Indian voter card in text
+- 2024-12-27 | Suno India | claim | India in name
+- 2025-01-01 | State Child Protection Society | MAJOR | alleged | India government body in text
+- 2025-01-16 | Multiple websites in India | claim | India flag and India in text
+- 2025-01-24 | Cl0p multiple companies including pispl.in | MAJOR | claim | .in domain in victim list
+- 2025-01-24 | Unidentified WordPress store | alleged | India flag and India in text
+- 2025-01-28 | Gabtali Alim Madrasah | claim | KINGSMAN INDIA attacker in text
+- 2025-01-28 | Gosra Islamia Dakhil Madrasah | claim | KINGSMAN INDIA attacker in text
+- 2025-01-31 | Bangladesh Madrasah Education Board | MAJOR | claim | KINGSMAN INDIA attacker in text
+- 2025-02-03 | Credit card details USA UK and India | claim | India flag and India in text
+- 2025-02-06 | Cement Corporation of India Limited | claim | India in name
+- 2025-02-06 | Tripadvisor India | claim | India in name
+- 2025-02-07 | Presence | claim | India flag in victim list
+- 2025-02-10 | Multiple websites in India | claim | India flag and India in text
+- 2025-02-12 | Multiple websites in India | claim | India flag and India in text
+- 2025-02-13 | Cl0p 50 more victims | MAJOR | claim | scale: 50 victims | India in full victim list
+- 2025-02-27 | BYD India Private Limited | claim | India in name
+- 2025-02-27 | Second Kart | claim | India flag, India in text and .in domain
+- 2025-03-04 | Tata | MAJOR | alleged | India flag and Indian company
+- 2025-03-11 | Garantex co-founder arrest | MAJOR | confirmed | Arrested in India
+- 2025-03-13 | HP India | alleged | India flag and India in name
+- 2025-03-14 | Honda Cars India Ltd | MAJOR | alleged | scale: 3,176,958 records | India flag and India in name
+- 2025-03-16 | Bizongo | alleged | Indian company
+- 2025-03-18 | PTS News | MAJOR | alleged | scale: 3.8 million lines | Indian news organisation
+- 2025-03-24 | Tata AIG | MAJOR | alleged | Indian insurer
+- 2025-03-29 | PetroERP | MAJOR | alleged | scale: 5.4M+ records, 193 MB | India in text, Indian petrol pump ERP
+- 2025-03-30 | Unnamed Magento stores | alleged | India flag and India in text
+- 2025-03-31 | Bhabhar Jain Sangh | claim | Indian organisation
+- 2025-04-06 | IDS Infotech | MAJOR | claim | scale: 3.7 TB | Indian company
+- 2025-04-09 | Jewel Chennai | alleged | Chennai, India
+- 2025-04-10 | Unnamed Indian banking organisation | MAJOR | alleged | scale: over 200K documents, $30 | India in text, Indian banking organisation
+- 2025-04-12 | Unnamed India lender | MAJOR | alleged | scale: 30 TB | India flag, Indian lender
+- 2025-04-17 | CODATU | MAJOR | alleged | scale: 850 GB | Dataset includes Kochi Metro India project data
+- 2025-04-18 | Y-axis | MAJOR | alleged | scale: 2M+ user records | India flag, Indian job portal
+- 2025-04-22 | ICICI Bank Saudi Arabia branch | MAJOR | alleged | Indian bank branch
+- 2025-04-22 | Razorpay | MAJOR | alleged | Indian payment company
+- 2025-04-23 | Indian credentials data | alleged | scale: 148K email and password records | Indian credentials in text
+- 2025-04-27 | Unnamed Indian transport company | alleged | India flag, Indian transport company
+- 2025-05-02 | India data | MAJOR | alleged | scale: 6 million records | India flag and India data
+- 2025-05-17 | Election Commission of India | MAJOR | claim | Indian government body targeted
+- 2025-05-17 | Indian Ministry of Corporate Affairs | MAJOR | claim | Indian government ministry targeted
+- 2025-05-17 | Passport Seva | MAJOR | claim | Indian government website targeted
+- 2025-05-27 | I Paid A Bribe | alleged | India flag and Indian organisation
+- 2025-06-02 | Jammu and Kashmir population database | MAJOR | alleged | scale: 13.6 million records, $15,000 | Jammu and Kashmir India population data
+- 2025-06-09 | Vice President of India website | MAJOR | claim | Indian government website targeted
+- 2025-06-10 | nipponindiaim | claim | India flag and India in victim name
+- 2025-06-30 | Unnamed telecom company | MAJOR | alleged | India flag and Indian telecom company
+- 2025-07-06 | India voter data | MAJOR | alleged | scale: 2.1 million records | Indian voter data
+- 2025-07-15 | ShareKhan | MAJOR | alleged | Indian financial company
+- 2025-07-22 | Lallantop | alleged | Indian media company
+- 2025-07-28 | V-Kool | alleged | Indian company
+- 2025-07-29 | Unnamed corporation | alleged | Indian corporation
+- 2025-08-12 | Travancore | claim | Travancore name, Indian region
+- 2025-08-27 | Global mobile phone number database | MAJOR | alleged | India included in global database
+- 2025-09-16 | Unidentified fashion store in India | alleged | scale: $200 | India fashion store access sale
+- 2025-09-20 | Unolo | alleged | Indian company
+- 2025-09-23 | Fortis | MAJOR | alleged | Indian healthcare company
+- 2025-09-24 | PARIVESH | MAJOR | alleged | Indian government body
+- 2025-09-27 | Holani | MAJOR | alleged | Indian financial company
+- 2025-09-30 | Zeelab | MAJOR | alleged | Indian healthcare company
+- 2025-10-06 | GripInvest | MAJOR | alleged | scale: 200K personal emails | Indian financial company, India investor data
+- 2025-10-30 | SkoolBeep | alleged | Indian education technology company, India stated
+- 2025-11-13 | Forbes Marshall | claim | India flag, Indian company
+- 2025-11-13 | Newgen | claim | India flag, Indian company
+- 2025-11-14 | BMW India | MAJOR | alleged | scale: 40,788 employee records | India flag, BMW India employee data
+- 2025-11-26 | Balkrishna | claim | India flag victim in Dire Wolf list
+- 2025-11-26 | NONC | claim | India flag victim in Dire Wolf list
+- 2025-12-13 | India documents data | MAJOR | alleged | scale: 8 GB | India documents data
+- 2025-12-24 | Stovekraft | alleged | Indian company
+- 2025-12-29 | Coinbase | MAJOR | confirmed | Arrest in Hyderabad India
+- 2026-01-04 | Datapack 20 organisations | MAJOR | alleged | scale: 20 databases | India included in datapack per India pass
+- 2026-01-08 | Rucha Engineers | alleged | Indian company
+- 2026-01-10 | Celeste Technologies | alleged | scale: 34,349 records, $100 | India flag, Indian company
+- 2026-01-18 | ASSA | alleged | scale: 276,000 records | India flag, Indian company
+- 2026-01-22 | Asian Heart | MAJOR | claim | India flag, Indian healthcare organisation
+- 2026-01-23 | YellowSlate | alleged | India flag, Indian company
+- 2026-01-26 | Prem Motors | claim | India flag, Indian company
+- 2026-01-30 | Operation Switch off | MAJOR | confirmed | India mentioned in post text
+- 2026-02-14 | Hansa | MAJOR | claim | scale: 494 GB | India flag, Indian company
+- 2026-02-15 | India astrology software GitLab repositories | claim | scale: 120 repositories, $50 to $500 | Projects based in India
+- 2026-02-20 | Mayfair | claim | India flag, Indian victim
+- 2026-02-24 | Israeli visa applicant data in India | MAJOR | alleged | India flag, Delhi Bengaluru Mumbai applicant data
+- 2026-03-11 | Nineteen corporate accesses bundle including India | MAJOR | alleged | scale: 19 accesses | India included in target countries
+- 2026-03-23 | Seven corporate cloud accesses including India | MAJOR | alleged | scale: 7 organisations | India organisations in access sale
+- 2026-04-21 | Four companies network access including India | MAJOR | alleged | scale: 4 companies | India company in access bundle
+- 2026-05-08 | Unnamed Indian real estate firm | alleged | scale: $10M to $25M revenue, 100 hosts | Indian real estate company
+- 2026-05-28 | India nationwide identity dataset | MAJOR | alleged | scale: 850 million records | India identity data
+- 2026-05-31 | Mydukaan | MAJOR | alleged | scale: 100 million users | Indian ecommerce platform
+- 2026-06-06 | Aspire Hospital | MAJOR | claim | Indian hospital in Bhubaneswar, Odisha
+- 2026-06-11 | Federal Bank | MAJOR | alleged | Indian bank
+- 2026-06-16 | ICAI examiners portal | MAJOR | alleged | scale: 200,000+ records | Institute of Chartered Accountants of India examination system
+- 2026-06-23 | EON Meditech | MAJOR | claim | scale: 7 BTC | India based medical device company
+- 2026-07-01 | Album Sense | claim | Indian company
+- 2026-07-01 | Indian media channels | MAJOR | claim | Indian media channels data
+- 2026-07-14 | Contaque | alleged | Indian company
+- 2026-07-18 | PappyJoe | MAJOR | alleged | scale: 413 GB, $250,000 ransom | India based healthcare company, patient data
+- 2026-07-22 | Four Indian schools using ClassWalla | alleged | scale: 4 schools | Indian schools data
+- 2026-08-06 | Tit-Bit | alleged | Indian company
+- 2026-08-07 | Unnamed Indian financial services company Pulse Secure access | MAJOR | alleged | scale: $1 billion to $5 billion revenue | Indian financial services company
+- 2026-08-16 | Informatics | MAJOR | alleged | scale: 28.6 million records | Indian company and data
+- 2026-08-21 | Five corporate network accesses including India | MAJOR | alleged | scale: 5 organisations | India organisation in access bundle
+- 2026-09-03 | Unnamed Indian IT services provider FortiGate access | alleged | Indian IT services provider
+- 2026-09-17 | Ten corporate accesses including India | MAJOR | alleged | scale: 10 accesses | India organisations in access sale
+- 2026-10-04 | Tata Consultancy Services | MAJOR | alleged | Indian company, source code and credentials
+- 2026-10-21 | State Bank of India | MAJOR | confirmed | scale: 3,897 customer records, approximately 375,000 records examined | Indian bank, customer records
+- 2026-10-29 | Vijay Sales | MAJOR | alleged | scale: millions of records | Indian retailer, customer data
+- 2026-11-28 | Sixteen ecommerce stores including India | MAJOR | alleged | scale: 16 stores | India stores in access bundle
+- 2026-11-30 | Unidentified Indian government organisation IT access | MAJOR | alleged | scale: $5,000, more than 50 Windows systems | Indian government organisation
