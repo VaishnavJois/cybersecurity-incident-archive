@@ -700,10 +700,10 @@
       links += '<a href="' + esc(row.sourcePostUrl) + '" target="_blank" rel="noopener noreferrer">Source post ' + externalIcon + "</a>";
     }
     if (row.referenceUrl && row.referenceUrl !== row.sourcePostUrl) {
-      links += '<a href="' + esc(row.referenceUrl) + '" target="_blank" rel="noopener noreferrer">Reference ' + externalIcon + "</a>";
+      links += '<a href="' + esc(row.referenceUrl) + '" target="_blank" rel="noopener noreferrer">Incident reference ' + externalIcon + "</a>";
     }
     if (row.sourceProfileUrl) {
-      links += '<a href="' + esc(row.sourceProfileUrl) + '" target="_blank" rel="noopener noreferrer">Source profile ' + externalIcon + "</a>";
+      links += '<a href="' + esc(row.sourceProfileUrl) + '" target="_blank" rel="noopener noreferrer">Tracked source page ' + externalIcon + "</a>";
     }
     var noLink = (!row.sourcePostUrl && !row.referenceUrl)
       ? '<p class="no-link">Direct source link not captured for this incident.</p>' : "";
@@ -717,7 +717,7 @@
         item("Scale", row.scale) +
         item("Reported", dateOnly(row)) +
         item("Breach date", row.breachDate) +
-        item("Source", row.sourceHandle) +
+        item("Tracked source", row.sourceHandle) +
         (row.indiaRelated ? item("India reason", row.indiaReason) : "") +
         also +
       "</dl>" +
