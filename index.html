@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cybersecurity Incident Archive</title>
+<meta name="description" content="Archive of cybersecurity incidents reported by DarkWebInformer and Have I Been Pwned.">
+<style>
+  :root {
+    --bg: #0e1216;
+    --surface: #161c22;
+    --surface-2: #1c242d;
+    --border: #2c3742;
+    --text: #e9eef3;
+    --muted: #aebbc7;
+    --accent: #8ec9f5;
+    --major: #f2c14e;
+    --india: #7fd08c;
+    --danger: #f0938a;
+    --focus: #ffd166;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  a { color: var(--accent); }
+  a:hover { text-decoration: underline; }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+  header.top {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mark {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--accent);
+  }
+  h1 {
+    font-size: 22px;
+    line-height: 1.2;
+    margin: 2px 0 4px;
+    font-weight: 650;
+  }
+  .subtitle { color: var(--muted); margin: 0; font-size: 14px; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 16px 0 6px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .stat .value {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .label {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+  }
+  .exported { color: var(--muted); font-size: 13px; margin: 8px 2px 0; }
+  section.controls {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 16px 0;
+  }
+  .search-row { position: relative; }
+  .search-row svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+  input[type="search"], select, input[type="date"] {
+    width: 100%;
+    min-height: 44px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+  }
+  input[type="search"] { padding-left: 40px; }
+  .hint { color: var(--muted); font-size: 13px; margin: 8px 2px 0; min-height: 18px; }
+  .filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .field label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 5px;
+  }
+  .toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    cursor: pointer;
+    font-size: 14px;
+    user-select: none;
+  }
+  .toggle input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: #2f81c7;
+    flex: 0 0 auto;
+  }
+  .toggle:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+  .results-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 4px 2px 10px;
+  }
+  .results-count { font-weight: 650; font-variant-numeric: tabular-nums; }
+  .results-note { color: var(--muted); font-size: 13px; }
+  .table-shell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  col.c-date { width: 15%; }
+  col.c-incident { width: 44%; }
+  col.c-scale { width: 23%; }
+  col.c-status { width: 18%; }
+  thead th {
+    text-align: left;
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 650;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  tbody tr.incident-row { cursor: pointer; }
+  tbody tr.incident-row:hover { background: var(--surface-2); }
+  td.date {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    font-size: 13px;
+    padding-top: 14px;
+  }
+  .incident-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .org { font-weight: 600; overflow-wrap: anywhere; padding-top: 3px; }
+  .labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 5px;
+  }
+  .chip {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid;
+    line-height: 1.5;
+  }
+  .chip.major { color: var(--major); border-color: var(--major); }
+  .chip.india { color: var(--india); border-color: var(--india); }
+  .expand-btn {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    margin: -8px -6px -8px auto;
+    display: grid;
+    place-items: center;
+    background: none;
+    border: none;
+    border-radius: 8px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .expand-btn svg { transition: transform 0.15s ease; }
+  .expand-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  td.scale { color: var(--muted); font-size: 13px; padding-top: 14px; }
+  .scale-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  td.status { font-size: 13px; padding-top: 14px; white-space: nowrap; }
+  .dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 7px;
+    vertical-align: baseline;
+  }
+  .dot.verified, .dot.confirmed { background: #57c785; }
+  .dot.alleged, .dot.claim { background: #f2c14e; }
+  .dot.unverified { background: #9aa7b4; }
+  .dot.denied { background: #e06c5f; }
+  .dot.resolved { background: #6aa9e0; }
+  tr.detail-row td {
+    background: var(--bg);
+    padding: 14px 16px 18px;
+  }
+  .detail-summary { margin: 0 0 14px; max-width: 72ch; }
+  dl.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px 18px;
+    margin: 0;
+  }
+  dl.detail-grid dt {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 3px;
+  }
+  dl.detail-grid dd { margin: 0; overflow-wrap: anywhere; }
+  .detail-links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px 20px; }
+  .detail-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 6px 2px;
+  }
+  .no-link { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .state {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .state h2 { color: var(--text); font-size: 17px; margin: 0 0 8px; }
+  .state p { margin: 0 auto; max-width: 56ch; }
+  .state .icon { color: var(--danger); margin-bottom: 10px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 20px;
+    margin-top: 18px;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .load-more-row { text-align: center; padding: 18px 0 4px; }
+  .load-more-row .btn { margin-top: 0; min-width: 220px; }
+  .showing { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  footer {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  footer p { margin: 0 0 6px; max-width: 78ch; }
+  .visually-hidden {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 16px 10px 40px; }
+    h1 { font-size: 19px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .filter-grid { grid-template-columns: 1fr 1fr; }
+    .field.wide { grid-column: span 2; }
+    col.c-date { width: 19%; }
+    col.c-incident { width: 41%; }
+    col.c-scale { width: 19%; }
+    col.c-status { width: 21%; }
+    thead th, tbody td { padding-left: 8px; padding-right: 8px; }
+    td.date { white-space: normal; font-size: 12px; }
+    td.scale { font-size: 12px; }
+    td.status { font-size: 12px; white-space: normal; }
+    dl.detail-grid { grid-template-columns: 1fr 1fr; }
+    .load-more-row .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .expand-btn svg { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="mark" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+    </div>
+    <div>
+      <h1>Cybersecurity Incident Archive</h1>
+      <p class="subtitle">Incidents reported by @DarkWebInformer and @haveibeenpwned, archived with major and India related items flagged.</p>
+    </div>
+  </header>
+
+  <div class="stats" aria-label="Archive counts">
+    <div class="stat"><div class="value" id="stat-total">-</div><div class="label">Total</div></div>
+    <div class="stat"><div class="value" id="stat-major">-</div><div class="label">Major</div></div>
+    <div class="stat"><div class="value" id="stat-india">-</div><div class="label">India related</div></div>
+    <div class="stat"><div class="value" id="stat-sources">-</div><div class="label">Sources</div></div>
+  </div>
+  <p class="exported" id="exported-line">Loading archive data.</p>
+
+  <section class="controls" aria-label="Search and filters">
+    <div class="search-row">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <label class="visually-hidden" for="search">Search incidents</label>
+      <input type="search" id="search" placeholder="Search organisation, summary, country, scale" autocomplete="off" disabled>
+    </div>
+    <p class="hint" id="search-hint" aria-live="polite"></p>
+    <div class="filter-grid">
+      <div class="field">
+        <label for="filter-source">Source</label>
+        <select id="filter-source" disabled><option value="">All sources</option></select>
+      </div>
+      <div class="field">
+        <label for="filter-category">Category</label>
+        <select id="filter-category" disabled><option value="">All categories</option></select>
+      </div>
+      <div class="field">
+        <label for="filter-status">Status</label>
+        <select id="filter-status" disabled><option value="">All statuses</option></select>
+      </div>
+      <div class="field">
+        <label for="filter-from">Date from</label>
+        <input type="date" id="filter-from" disabled>
+      </div>
+      <div class="field">
+        <label for="filter-to">Date to</label>
+        <input type="date" id="filter-to" disabled>
+      </div>
+      <div class="field wide">
+        <label aria-hidden="true">&nbsp;</label>
+        <div class="toggles" style="margin-top:0">
+          <label class="toggle"><input type="checkbox" id="filter-india" disabled> India only</label>
+          <label class="toggle"><input type="checkbox" id="filter-major" disabled> Major only</label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="state" id="loading-state" role="status">
+      <h2>Loading incidents</h2>
+      <p id="loading-detail">Fetching data files.</p>
+    </div>
+    <div class="state" id="error-state" hidden>
+      <div class="icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      </div>
+      <h2>Could not load the archive data</h2>
+      <p id="error-detail">The data files could not be fetched. This page loads its data from the data folder next to it, so it needs to be served over HTTP, for example through GitHub Pages or a local web server. Opening it directly as a file will not work.</p>
+      <button type="button" class="btn" id="retry-btn">Try again</button>
+    </div>
+
+    <div id="results" hidden>
+      <div class="results-line">
+        <span class="results-count" id="results-count"></span>
+        <span class="results-note" id="results-note">Newest first. Select a row for detail.</span>
+      </div>
+      <div class="table-shell" id="table-shell">
+        <table>
+          <caption class="visually-hidden">Cybersecurity incidents, newest first</caption>
+          <colgroup>
+            <col class="c-date"><col class="c-incident"><col class="c-scale"><col class="c-status">
+          </colgroup>
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">Incident</th><th scope="col">Scale</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="state" id="empty-state" hidden>
+        <h2>No incidents match</h2>
+        <p>Nothing in the archive matches the current search and filters. Try a shorter search or clear the filters.</p>
+        <button type="button" class="btn" id="clear-btn">Clear search and filters</button>
+      </div>
+      <div class="load-more-row" id="load-more-row" hidden>
+        <button type="button" class="btn" id="load-more-btn">Load more</button>
+        <p class="showing" id="showing-line"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Statuses are preserved as reported: a claim or alleged item is not a confirmed breach. Coverage and completeness limits are documented in the repository README and coverage report.</p>
+    <p>Data compiled from @DarkWebInformer and Have I Been Pwned. This page is a static view of the exported dataset in this repository.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+(function () {
+  var DATA_FILES = [
+    "data/incidents-0001.jsonl",
+    "data/incidents-0002.jsonl",
+    "data/incidents-0003.jsonl",
+    "data/incidents-0004.jsonl"
+  ];
+  var PAGE_SIZE = 50;
+  var incidents = [];
+  var filtered = [];
+  var rendered = 0;
+  var expandedId = null;
+
+  var els = {};
+  ["stat-total", "stat-major", "stat-india", "stat-sources", "exported-line",
+   "search", "search-hint", "filter-source", "filter-category", "filter-status",
+   "filter-from", "filter-to", "filter-india", "filter-major",
+   "loading-state", "loading-detail", "error-state", "error-detail", "retry-btn",
+   "results", "results-count", "table-shell", "tbody", "empty-state", "clear-btn",
+   "load-more-row", "load-more-btn", "showing-line"
+  ].forEach(function (id) { els[id] = document.getElementById(id); });
+
+  function esc(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function normalize(text) {
+    return String(text == null ? "" : text)
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
+  function prettyCategory(value) {
+    return String(value || "").replace(/_/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+  }
+  function dateOnly(row) { return String(row.reportedAt || "").slice(0, 10); }
+  function formatCount(n) { return Number(n).toLocaleString("en-IN"); }
+
+  function haystack(row) {
+    return normalize([
+      row.organisation, row.summary, row.sourceHandle, row.category,
+      prettyCategory(row.category), row.status, row.country, row.scale, row.indiaReason
+    ].filter(Boolean).join(" "));
+  }
+
+  function fetchText(path) {
+    return fetch(path, { cache: "no-cache" }).then(function (res) {
+      if (!res.ok) throw new Error(path + " returned " + res.status);
+      return res.text();
+    });
+  }
+
+  function load() {
+    els["loading-state"].hidden = false;
+    els["error-state"].hidden = true;
+    els["results"].hidden = true;
+    var done = 0;
+    var total = DATA_FILES.length + 1;
+    function progress() {
+      done += 1;
+      els["loading-detail"].textContent = "Fetching data files, " + done + " of " + total + " loaded.";
+    }
+    var sourcesPromise = fetchText("data/sources.json").then(function (text) {
+      progress();
+      return JSON.parse(text);
+    });
+    var dataPromises = DATA_FILES.map(function (path) {
+      return fetchText(path).then(function (text) {
+        progress();
+        return text;
+      });
+    });
+    Promise.all([sourcesPromise].concat(dataPromises)).then(function (parts) {
+      var meta = parts[0];
+      incidents = [];
+      parts.slice(1).forEach(function (text) {
+        text.split("\n").forEach(function (line) {
+          line = line.trim();
+          if (line) incidents.push(JSON.parse(line));
+        });
+      });
+      incidents.sort(function (a, b) {
+        if (a.reportedAt !== b.reportedAt) return a.reportedAt < b.reportedAt ? 1 : -1;
+        return b.id - a.id;
+      });
+      incidents.forEach(function (row) { row._hay = haystack(row); });
+      renderHeader(meta);
+      populateFilters();
+      enableControls();
+      els["loading-state"].hidden = true;
+      els["results"].hidden = false;
+      applyFilters();
+    }).catch(function (err) {
+      els["loading-state"].hidden = true;
+      els["error-state"].hidden = false;
+      els["exported-line"].textContent = "Archive data not loaded.";
+      if (window.console) console.error(err);
+    });
+  }
+
+  function renderHeader(meta) {
+    var counts = (meta && meta.counts) || {};
+    var total = counts.total != null ? counts.total : incidents.length;
+    var major = counts.major != null ? counts.major : incidents.filter(function (r) { return r.major; }).length;
+    var india = counts.indiaRelated != null ? counts.indiaRelated : incidents.filter(function (r) { return r.indiaRelated; }).length;
+    var sources = counts.sources != null ? counts.sources : (meta && meta.sources ? meta.sources.length : 0);
+    els["stat-total"].textContent = formatCount(total);
+    els["stat-major"].textContent = formatCount(major);
+    els["stat-india"].textContent = formatCount(india);
+    els["stat-sources"].textContent = formatCount(sources);
+    var exported = meta && meta.exportedAt ? meta.exportedAt : null;
+    els["exported-line"].textContent = exported
+      ? "Last export " + exported + ". Counts cover the full archive."
+      : "Counts cover the full archive.";
+  }
+
+  function fillSelect(select, values, labelFn) {
+    values.forEach(function (value) {
+      var opt = document.createElement("option");
+      opt.value = value;
+      opt.textContent = labelFn ? labelFn(value) : value;
+      select.appendChild(opt);
+    });
+  }
+  function distinct(key) {
+    var seen = {};
+    incidents.forEach(function (row) { if (row[key]) seen[row[key]] = true; });
+    return Object.keys(seen).sort();
+  }
+  function populateFilters() {
+    fillSelect(els["filter-source"], distinct("sourceHandle"));
+    fillSelect(els["filter-category"], distinct("category"), prettyCategory);
+    fillSelect(els["filter-status"], distinct("status"), function (v) {
+      return v.charAt(0).toUpperCase() + v.slice(1);
+    });
+  }
+  function enableControls() {
+    ["search", "filter-source", "filter-category", "filter-status",
+     "filter-from", "filter-to", "filter-india", "filter-major"
+    ].forEach(function (id) { els[id].disabled = false; });
+  }
+
+  function currentQuery() {
+    var raw = els["search"].value.trim();
+    if (raw.length === 1) {
+      els["search-hint"].textContent = "Type at least 2 characters to search. Showing the full list.";
+      return "";
+    }
+    els["search-hint"].textContent = "";
+    return normalize(raw);
+  }
+
+  function applyFilters() {
+    var q = currentQuery();
+    var source = els["filter-source"].value;
+    var category = els["filter-category"].value;
+    var status = els["filter-status"].value;
+    var from = els["filter-from"].value;
+    var to = els["filter-to"].value;
+    var indiaOnly = els["filter-india"].checked;
+    var majorOnly = els["filter-major"].checked;
+    filtered = incidents.filter(function (row) {
+      if (indiaOnly && !row.indiaRelated) return false;
+      if (majorOnly && !row.major) return false;
+      if (source && row.sourceHandle !== source) return false;
+      if (category && row.category !== category) return false;
+      if (status && row.status !== status) return false;
+      var d = dateOnly(row);
+      if (from && d < from) return false;
+      if (to && d > to) return false;
+      if (q && row._hay.indexOf(q) === -1) return false;
+      return true;
+    });
+    rendered = 0;
+    expandedId = null;
+    els["tbody"].innerHTML = "";
+    els["results-count"].textContent =
+      formatCount(filtered.length) + (filtered.length === 1 ? " incident" : " incidents") +
+      (filtered.length !== incidents.length ? " of " + formatCount(incidents.length) : "");
+    els["empty-state"].hidden = filtered.length !== 0;
+    els["table-shell"].hidden = filtered.length === 0;
+    renderMore();
+  }
+
+  function labelsHtml(row) {
+    var chips = "";
+    if (row.major) chips += '<span class="chip major">MAJOR</span>';
+    if (row.indiaRelated) chips += '<span class="chip india">INDIA</span>';
+    return chips ? '<div class="labels">' + chips + "</div>" : "";
+  }
+
+  function rowHtml(row) {
+    var status = esc(row.status || "unverified");
+    return '<tr class="incident-row" data-id="' + row.id + '">' +
+      '<td class="date">' + esc(dateOnly(row)) + "</td>" +
+      '<td><div class="incident-main"><div><span class="org">' + esc(row.organisation) + "</span>" +
+        labelsHtml(row) + "</div>" +
+        '<button type="button" class="expand-btn" data-expand="' + row.id + '" aria-expanded="false" ' +
+        'aria-label="Show detail for ' + esc(row.organisation) + '">' +
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
+        "</button></div></td>" +
+      '<td class="scale"><span class="scale-text">' + esc(row.scale || "-") + "</span></td>" +
+      '<td class="status"><span class="dot ' + status + '" aria-hidden="true"></span>' +
+        status.charAt(0).toUpperCase() + status.slice(1) + "</td>" +
+      "</tr>";
+  }
+
+  function detailHtml(row) {
+    function item(label, value) {
+      return "<div><dt>" + esc(label) + "</dt><dd>" + esc(value || "-") + "</dd></div>";
+    }
+    var links = "";
+    var externalIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+    if (row.sourcePostUrl) {
+      links += '<a href="' + esc(row.sourcePostUrl) + '" target="_blank" rel="noopener noreferrer">Source post ' + externalIcon + "</a>";
+    }
+    if (row.referenceUrl && row.referenceUrl !== row.sourcePostUrl) {
+      links += '<a href="' + esc(row.referenceUrl) + '" target="_blank" rel="noopener noreferrer">Reference ' + externalIcon + "</a>";
+    }
+    if (row.sourceProfileUrl) {
+      links += '<a href="' + esc(row.sourceProfileUrl) + '" target="_blank" rel="noopener noreferrer">Source profile ' + externalIcon + "</a>";
+    }
+    var noLink = (!row.sourcePostUrl && !row.referenceUrl)
+      ? '<p class="no-link">Direct source link not captured for this incident.</p>' : "";
+    var also = row.alsoReportedBy && row.alsoReportedBy.length
+      ? item("Also reported by", row.alsoReportedBy.join(", ")) : "";
+    return '<tr class="detail-row" data-detail="' + row.id + '"><td colspan="4">' +
+      '<p class="detail-summary">' + esc(row.summary) + "</p>" +
+      '<dl class="detail-grid">' +
+        item("Category", prettyCategory(row.category)) +
+        item("Country", row.country) +
+        item("Scale", row.scale) +
+        item("Reported", dateOnly(row)) +
+        item("Breach date", row.breachDate) +
+        item("Source", row.sourceHandle) +
+        (row.indiaRelated ? item("India reason", row.indiaReason) : "") +
+        also +
+      "</dl>" +
+      (links ? '<div class="detail-links">' + links + "</div>" : "") +
+      noLink +
+      "</td></tr>";
+  }
+
+  function renderMore() {
+    var next = filtered.slice(rendered, rendered + PAGE_SIZE);
+    if (next.length) {
+      els["tbody"].insertAdjacentHTML("beforeend", next.map(rowHtml).join(""));
+      rendered += next.length;
+    }
+    var remaining = filtered.length - rendered;
+    els["load-more-row"].hidden = filtered.length === 0;
+    els["load-more-btn"].hidden = remaining <= 0;
+    els["load-more-btn"].textContent = remaining > 0
+      ? "Load more (" + formatCount(remaining) + " remaining)" : "Load more";
+    els["showing-line"].textContent = filtered.length
+      ? "Showing " + formatCount(rendered) + " of " + formatCount(filtered.length) + " incidents."
+      : "";
+  }
+
+  function toggleRow(id, btn) {
+    var existing = els["tbody"].querySelector('[data-detail="' + id + '"]');
+    if (existing) {
+      existing.remove();
+      expandedId = null;
+      if (btn) {
+        btn.setAttribute("aria-expanded", "false");
+        var row0 = incidents.find(function (r) { return r.id === id; });
+        if (row0) btn.setAttribute("aria-label", "Show detail for " + row0.organisation);
+      }
+      return;
+    }
+    if (expandedId !== null) {
+      var prev = els["tbody"].querySelector('[data-detail="' + expandedId + '"]');
+      if (prev) prev.remove();
+      var prevBtn = els["tbody"].querySelector('[data-expand="' + expandedId + '"]');
+      if (prevBtn) prevBtn.setAttribute("aria-expanded", "false");
+    }
+    var row = incidents.find(function (r) { return r.id === id; });
+    var tr = els["tbody"].querySelector('[data-id="' + id + '"]');
+    if (!row || !tr) return;
+    tr.insertAdjacentHTML("afterend", detailHtml(row));
+    expandedId = id;
+    var button = btn || tr.querySelector("[data-expand]");
+    if (button) {
+      button.setAttribute("aria-expanded", "true");
+      button.setAttribute("aria-label", "Hide detail for " + row.organisation);
+    }
+  }
+
+  els["tbody"].addEventListener("click", function (event) {
+    if (event.target.closest("a")) return;
+    var btn = event.target.closest("[data-expand]");
+    if (btn) {
+      toggleRow(Number(btn.getAttribute("data-expand")), btn);
+      return;
+    }
+    var tr = event.target.closest("tr.incident-row");
+    if (tr) toggleRow(Number(tr.getAttribute("data-id")), null);
+  });
+
+  var debounce = null;
+  els["search"].addEventListener("input", function () {
+    if (els["search"].value.trim().length === 1) {
+      els["search-hint"].textContent = "Type at least 2 characters to search. Showing the full list.";
+    }
+    clearTimeout(debounce);
+    debounce = setTimeout(applyFilters, 300);
+  });
+  ["filter-source", "filter-category", "filter-status", "filter-from", "filter-to",
+   "filter-india", "filter-major"].forEach(function (id) {
+    els[id].addEventListener("change", applyFilters);
+  });
+  els["load-more-btn"].addEventListener("click", renderMore);
+  els["retry-btn"].addEventListener("click", load);
+  els["clear-btn"].addEventListener("click", function () {
+    els["search"].value = "";
+    els["filter-source"].value = "";
+    els["filter-category"].value = "";
+    els["filter-status"].value = "";
+    els["filter-from"].value = "";
+    els["filter-to"].value = "";
+    els["filter-india"].checked = false;
+    els["filter-major"].checked = false;
+    applyFilters();
+    els["search"].focus();
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
