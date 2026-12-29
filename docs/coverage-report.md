@@ -1,10 +1,12 @@
 # Cybersecurity Incident Archive: backfill coverage report
 
-Date: 29 December 2026, overnight run. Verified through dashboard actions at
-the end of the run: 9,115 incidents, 2,124 major, 212 India related, 2
-sources (@DarkWebInformer 8,063 rows including cross-source merges,
-@haveibeenpwned 1,067). Before the DarkWebInformer stages the archive stood
-at 1,071 incidents, 543 major, 38 India related.
+Date: 29 December 2026. This report preserves the successive backfill
+checkpoints from that day; the initial overnight public-route checkpoint below
+is historical, not the current repository export. At the end of that run the
+archive had 9,115 incidents, 2,124 major, 212 India related, and 2 sources
+(@DarkWebInformer 8,063 rows including cross-source merges, @haveibeenpwned
+1,067). Before the DarkWebInformer stages the archive stood at 1,071
+incidents, 543 major, 38 India related.
 
 ## What was imported, per route
 
@@ -89,9 +91,11 @@ in his signed-in Brave session on X, and the X history was read there,
 read-only, with nothing changed, posted or followed on his account. No rate
 limit, lock or captcha was hit. The public-route backfill above (Have I Been
 Pwned catalog 1,067 entries, blog, Mastodon mirror, Bluesky mirror) stands
-as written.
+as written. The counts in this section are the X-backfill checkpoint before
+BleepingComputer was added later that day; they are not the current repository
+totals.
 
-Final verified archive state, 29 December 2026, through dashboard actions:
+X-backfill checkpoint state, 29 December 2026, through dashboard actions:
 14,456 total incidents, 4,121 major, 374 India related, 2 sources
 (@DarkWebInformer 13,424 rows, @haveibeenpwned 1,067; the source counts sum
 to more than the total because of cross-source merges).
@@ -174,4 +178,27 @@ to more than the total because of cross-source merges).
 - Still not imported: Telegram older channels, the paid Threat Feed,
   Ransomware Feed and paid API, and Have I Been Pwned X post enrichment.
   Nothing was bought and no paywall was bypassed.
-- The 6 hour watch continues from here and is the sole ongoing writer.
+- The live archive is checked about every 6 hours; this repository is synced
+  daily. The later same-day BleepingComputer addition and current export state
+  are documented below.
+
+## BleepingComputer addition and current export, 29 December 2026
+
+The BleepingComputer security-news sweep covered articles published from
+7 October 2015 through 29 December 2026. Deals, promotions, advertisements,
+and how-tos were excluded; borderline articles were left undecided rather
+than imported. The oldest BleepingComputer incident in this export is dated
+13 October 2015. After deduplication against the existing @DarkWebInformer
+and @haveibeenpwned records, the sweep added 10,853 incidents.
+
+Current repository export, 29 December 2026: 25,309 incidents, 6,920 major,
+440 India related, and 3 sources. The source-record counts are
+@DarkWebInformer 13,424, @haveibeenpwned 1,067, and @BleepingComputer 10,996.
+The source counts include cross-source merges, so they add to more than the
+total; 10,853 BleepingComputer incidents were net new after deduplication.
+
+Coverage is limited to BleepingComputer security-news articles in the stated
+period. Excluded and borderline material, as well as deduplication that can
+merge distinct reports of the same incident, means the sweep is not a claim
+of complete coverage. The README's Coverage and Completeness sections
+summarise these limits alongside the other sources.
