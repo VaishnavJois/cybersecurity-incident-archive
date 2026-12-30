@@ -1,16 +1,16 @@
 # Cybersecurity Incident Archive
 
-Archive of cybersecurity incidents compiled from @DarkWebInformer, @haveibeenpwned, and @BleepingComputer. This repository is a snapshot export dated 29 December 2026, synced from the live archive. The dashboard is at https://vaishnavjois.github.io/cybersecurity-incident-archive/ and loads its data from the `data` folder in this repository. The live archive continues to be checked and updated about every 6 hours, and this repository is synced daily, so incidents added after 29 December 2026 will not appear here until the next sync.
+Archive of cybersecurity incidents compiled from @DarkWebInformer, @haveibeenpwned, and @BleepingComputer. This repository is a snapshot export dated 30 December 2026, synced from the live archive. The dashboard is at https://vaishnavjois.github.io/cybersecurity-incident-archive/ and loads its data from the `data` folder in this repository. The live archive continues to be checked and updated about every 6 hours, and this repository is synced daily, so incidents added after 30 December 2026 will not appear here until the next sync.
 
 ## Counts
 
-- Total incidents: 25,309
-- Major incidents: 6,920
+- Total incidents: 25,322
+- Major incidents: 6,928
 - India related incidents: 440
 - Sources: 3
-- @DarkWebInformer incident count in the archive source record: 13,424, including cross-source merges
+- @DarkWebInformer incident count in the archive source record: 13,431, including cross-source merges
 - @haveibeenpwned incident count in the archive source record: 1,067
-- @BleepingComputer incident count in the archive source record: 10,996, including cross-source merges
+- @BleepingComputer incident count in the archive source record: 11,002, including cross-source merges
 
 Source incident counts add to more than the total because an incident reported by more than one source is archived once and recorded against each source that reported it.
 
@@ -25,9 +25,9 @@ Source incident counts add to more than the total because an incident reported b
 ## Files
 
 - `index.html`: the dashboard. It fetches `data/sources.json` and the incident parts below, so it needs no change when counts change, only when the number of parts changes.
-- `data/incidents-0001.jsonl` to `data/incidents-0007.jsonl`: every incident, one JSON object per line, sorted by `reportedAt` ascending, then `id` ascending, split into seven parts for GitHub push size limits. 25,309 lines in total. Concatenate in order to rebuild the full dataset.
+- `data/incidents-0001.jsonl` to `data/incidents-0007.jsonl`: every incident, one JSON object per line, sorted by `reportedAt` ascending, then `id` ascending, split into seven parts for GitHub push size limits. 25,322 lines in total. Concatenate in order to rebuild the full dataset.
 - `data/incidents-india.jsonl`: the subset with `indiaRelated` set to true, in the same order. 440 lines.
-- `data/incidents-major-0001.jsonl` and `data/incidents-major-0002.jsonl`: the subset with `major` set to true, in the same order, split into two parts for GitHub push size limits. 6,920 lines in total. This replaces the single `data/incidents-major.jsonl` file from the first export, which no longer fits in one push.
+- `data/incidents-major-0001.jsonl` and `data/incidents-major-0002.jsonl`: the subset with `major` set to true, in the same order, split into two parts for GitHub push size limits. 6,928 lines in total. This replaces the single `data/incidents-major.jsonl` file from the first export, which no longer fits in one push.
 - `data/sources.json`: the three tracked sources, archive counts, and the export date.
 - `scripts/validate_archive.py`: dependency-free checks for the export, source counts, and derived subsets. GitHub Actions runs it on pushes and pull requests.
 - `docs/coverage-report.md`: how the historical backfill was built, route by route, with its limits. It covers the @DarkWebInformer and @haveibeenpwned backfill; the BleepingComputer sweep is summarised under Coverage above.
