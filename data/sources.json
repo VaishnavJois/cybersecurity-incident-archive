@@ -1,17 +1,17 @@
 {
   "counts": {
     "indiaRelated": 440,
-    "major": 6928,
+    "major": 6936,
     "sources": 3,
-    "total": 25322
+    "total": 25332
   },
-  "exportedAt": "2026-12-30",
+  "exportedAt": "2026-12-31",
   "sources": [
     {
       "addedAt": "2026-12-28T18:07:25.493Z",
       "handle": "@DarkWebInformer",
       "id": 1,
-      "incidentCount": 13431,
+      "incidentCount": 13437,
       "lastCheckedAt": "2026-12-29T10:24:00.000Z",
       "notes": "Checked about every 6 hours. Major news and any India mention are notified.",
       "platform": "X",
@@ -22,7 +22,7 @@
       "addedAt": "2026-12-28T18:07:25.519Z",
       "handle": "@haveibeenpwned",
       "id": 2,
-      "incidentCount": 1067,
+      "incidentCount": 1068,
       "lastCheckedAt": "2026-12-29T10:24:00.000Z",
       "notes": "Have I Been Pwned breach additions. Checked about every 6 hours; major and India mentions notified.",
       "platform": "X",
@@ -33,7 +33,7 @@
       "addedAt": "2026-12-29T10:26:58.319Z",
       "handle": "@BleepingComputer",
       "id": 3,
-      "incidentCount": 11002,
+      "incidentCount": 11005,
       "lastCheckedAt": null,
       "notes": "Checked about every 6 hours with the other sources. Major news and any India mention are notified. Added 29 December 2026.",
       "platform": "Web",

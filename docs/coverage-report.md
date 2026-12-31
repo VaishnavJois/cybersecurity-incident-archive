@@ -191,9 +191,9 @@ than imported. The oldest BleepingComputer incident in this export is dated
 13 October 2015. After deduplication against the existing @DarkWebInformer
 and @haveibeenpwned records, the sweep added 10,853 incidents.
 
-Current repository export, 30 December 2026: 25,322 incidents, 6,928 major,
+Current repository export, 31 December 2026: 25,332 incidents, 6,936 major,
 440 India related, and 3 sources. The source-record counts are
-@DarkWebInformer 13,431, @haveibeenpwned 1,067, and @BleepingComputer 11,002.
+@DarkWebInformer 13,437, @haveibeenpwned 1,068, and @BleepingComputer 11,005.
 The source counts include cross-source merges, so they add to more than the
 total; 10,853 BleepingComputer incidents were net new after deduplication.
 
