@@ -15,5 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Check derived subsets are up to date
+        run: python scripts/regenerate_subsets.py --check
       - name: Validate exported archive
         run: python scripts/validate_archive.py
