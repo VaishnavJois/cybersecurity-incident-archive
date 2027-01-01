@@ -1,6 +1,6 @@
 # Cybersecurity Incident Archive
 
-Archive of cybersecurity incidents compiled from @DarkWebInformer, @haveibeenpwned, @BleepingComputer, and @TheHackersNews. This repository is a snapshot export dated 1 January 2027, synced from the live archive. The dashboard is at https://vaishnavjois.github.io/cybersecurity-incident-archive/ and loads its data from the `data` folder in this repository. The live archive continues to be checked and updated about every 2 hours, and this repository is synced daily, so incidents added after 1 January 2027 will not appear here until the next sync.
+Archive of cybersecurity incidents compiled from @DarkWebInformer, @haveibeenpwned, @BleepingComputer, and @TheHackersNews. This repository is a snapshot export dated 1 January 2027, synced from the live archive. The dashboard is at https://vaishnavjois.github.io/cybersecurity-incident-archive/ and loads its data from the `data` folder in this repository. The live archive continues to be checked and updated about every 2 hours, and this repository is synced daily, so incidents added after the export date above will not appear here until the next sync. Routine syncs use the base plus delta layout described under Files, so each one lands as a single commit.
 
 ## Counts
 
@@ -26,18 +26,28 @@ Source incident counts add to more than the total because an incident reported b
 
 ## Files
 
-- `index.html`: the dashboard. It fetches `data/sources.json` and the incident parts below, so it needs no change when counts change, only when the number of parts changes.
-- `data/incidents-0001.jsonl` to `data/incidents-0009.jsonl`: every incident, one JSON object per line, sorted by `reportedAt` ascending, then `id` ascending, split into nine parts for GitHub push size limits. 33,556 lines in total. Concatenate in order to rebuild the full dataset.
-- `data/incidents-india.jsonl`: the subset with `indiaRelated` set to true, in the same order. 725 lines.
-- `data/incidents-major-0001.jsonl` to `data/incidents-major-0003.jsonl`: the subset with `major` set to true, in the same order, split into three parts for GitHub push size limits. 8,896 lines in total. This replaces the single `data/incidents-major.jsonl` file from the first export, which no longer fits in one push.
-- `data/sources.json`: the four tracked sources, archive counts, and the export date.
-- `scripts/validate_archive.py`: dependency-free checks for the export, source counts, and derived subsets. GitHub Actions runs it on pushes and pull requests.
+- `index.html`: the dashboard. It fetches `data/manifest.json` and `data/sources.json`, then the base and delta files the manifest lists, merges them by incident `id` with the later record winning, and sorts by `reportedAt`, then `id`. If the manifest cannot be loaded it falls back to the nine base parts, so a partial deploy never breaks the page. It needs no change when counts or deltas change.
+- `data/manifest.json`: the layout index. It lists `baseFiles` in order, then `deltaFiles` in order, with the baseline date and counts, the current merged counts, and the export date.
+- `data/incidents-0001.jsonl` to `data/incidents-0009.jsonl`: the frozen base. Every incident as of the baseline date, 1 January 2027, one JSON object per line, sorted by `reportedAt` ascending, then `id` ascending, split into nine parts for GitHub push size limits. 33,556 lines in total. Routine syncs do not rewrite these files.
+- `data/deltas/delta-YYYYMMDD-HHMM.jsonl` (IST): one delta file per routine sync, holding the full records for incidents new or updated since the previous sync, sorted by `reportedAt` ascending, then `id` ascending. A delta record with an `id` already in the base replaces the base record when merged. There are no delta files yet; the first routine sync after 1 January 2027 adds the first one.
+- `data/incidents-india.jsonl`: the base snapshot subset with `indiaRelated` set to true as of the baseline date, in the same order. 725 lines. Delta syncs do not update it; it regenerates at compaction.
+- `data/incidents-major-0001.jsonl` to `data/incidents-major-0003.jsonl`: the base snapshot subset with `major` set to true as of the baseline date, in the same order, split into three parts for GitHub push size limits. 8,896 lines in total. Delta syncs do not update it; it regenerates at compaction. This replaced the single `data/incidents-major.jsonl` file from the first export, which no longer fits in one push.
+- `data/sources.json`: the four tracked sources, current merged archive counts, and the export date.
+- `scripts/validate_archive.py`: dependency-free checks for the merged base plus delta records, source counts, manifest counts, and the base snapshot subsets. GitHub Actions runs it on pushes and pull requests.
+
+To rebuild the full current dataset, read the base files in manifest order, then the delta files in manifest order, keep the last record seen for each `id`, and sort by `reportedAt`, then `id`. The merged records are the source of truth; the subset files describe the baseline only.
+
+### Sync and compaction
+
+Each routine sync is one commit: one new delta file plus updated `data/manifest.json`, `data/sources.json`, and the counts in this README. The delta and the small files together stay far under the GitHub push size limit, so a routine sync needs a single push.
+
+When deltas accumulate, a compaction folds them back into fresh base parts, regenerates the major and India subsets, resets the baseline date and counts in the manifest, and clears the delta list. Compaction rewrites large files, so it needs several pushes, and it runs only when the repository owner explicitly approves it. The suggested threshold is 30 delta files or about 4 MB of delta data in total, whichever comes first.
 - `docs/coverage-report.md`: how the historical backfill was built, route by route, with its limits. It covers the @DarkWebInformer and @haveibeenpwned backfill; the BleepingComputer sweep is summarised under Coverage above.
 - `docs/historical-india-list.md`: the historical India related incidents as a readable list, from the backfill before BleepingComputer was added.
 
 ## Validation
 
-Run `python3 scripts/validate_archive.py` to check the primary JSONL files, source and archive counts, record ordering and IDs, and the major and India subsets. The same check runs in GitHub Actions for pushes and pull requests.
+Run `python3 scripts/validate_archive.py` to check the merged base plus delta records, source and archive counts against the merged records, manifest and baseline counts, record ordering and IDs, and the major and India base snapshot subsets against the base records. A delta sync leaves the check green. The same check runs in GitHub Actions for pushes and pull requests.
 
 ## Fields
 

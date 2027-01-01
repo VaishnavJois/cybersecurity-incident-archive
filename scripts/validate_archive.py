@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
-"""Validate the exported incident data and its derived subsets."""
+"""Validate the exported incident data.
+
+Layout is base plus delta: data/manifest.json lists the frozen base
+parts in order, then one delta file per routine sync. Records merge
+by id, with the later record winning, and counts are checked against
+the merged records. The major and India subset files are base
+snapshot subsets as of the manifest baseline date: they are checked
+against the base records only, are not updated by delta syncs, and
+regenerate at compaction.
+"""
 
 from collections import Counter
 from datetime import datetime
@@ -156,19 +165,63 @@ def main():
         return 1
     known_sources = set(handles)
 
-    data_files = sorted(
-        path
-        for path in DATA_DIR.glob("incidents-*.jsonl")
-        if re.fullmatch(r"incidents-\d{4}\.jsonl", path.name)
-    )
-    if not data_files:
+    # Resolve the file layout from the manifest when present. Without a
+    # manifest, fall back to the primary parts alone, as before.
+    manifest = None
+    manifest_path = DATA_DIR / "manifest.json"
+    if manifest_path.exists():
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            errors.append(f"Cannot read data/manifest.json: {error}")
+    if isinstance(manifest, dict):
+        base_names = manifest.get("baseFiles")
+        delta_names = manifest.get("deltaFiles")
+        if not isinstance(base_names, list) or not base_names or not all(
+            isinstance(name, str) for name in base_names
+        ):
+            errors.append("data/manifest.json: baseFiles must be a non-empty list of paths")
+            base_names = []
+        if not isinstance(delta_names, list) or not all(
+            isinstance(name, str) for name in delta_names
+        ):
+            errors.append("data/manifest.json: deltaFiles must be a list of paths")
+            delta_names = []
+        for name in base_names + delta_names:
+            if not re.fullmatch(r"data/[A-Za-z0-9._/-]+\.jsonl", name) or ".." in name:
+                errors.append(f"data/manifest.json: unsafe data path {name!r}")
+        if len(base_names + delta_names) != len(set(base_names + delta_names)):
+            errors.append("data/manifest.json: data files must be listed once each")
+        base_files = [ROOT / name for name in base_names]
+        delta_files = [ROOT / name for name in delta_names]
+        deltas_dir = DATA_DIR / "deltas"
+        if deltas_dir.is_dir():
+            listed = {name for name in delta_names}
+            for path in sorted(deltas_dir.glob("*.jsonl")):
+                rel = path.relative_to(ROOT).as_posix()
+                if rel not in listed:
+                    errors.append(f"{rel}: delta file is not listed in data/manifest.json")
+    else:
+        if manifest is not None:
+            errors.append("data/manifest.json: root value must be an object")
+        base_files = sorted(
+            path
+            for path in DATA_DIR.glob("incidents-*.jsonl")
+            if re.fullmatch(r"incidents-\d{4}\.jsonl", path.name)
+        )
+        delta_files = []
+    if not base_files:
         errors.append("No primary incidents-NNNN.jsonl files found")
 
-    incidents = []
+    # Base records must be unique by id and sorted across the parts.
+    # Delta records may repeat a base id (an update) or add a new id,
+    # must be unique within their own file, and must be sorted within
+    # the file. Merging is by id, later record wins.
+    base_incidents = []
+    merged_by_id = {}
     seen_ids = set()
-    source_counts = Counter()
     previous_key = None
-    for path in data_files:
+    for path in base_files:
         records = load_jsonl(path, errors)
         for line_number, record in enumerate(records, start=1):
             validate_record(record, path, line_number, known_sources, errors)
@@ -184,17 +237,45 @@ def main():
                 if previous_key is not None and sort_key < previous_key:
                     errors.append(f"{path.relative_to(ROOT)}:{line_number}: primary incidents are not sorted")
                 previous_key = sort_key
-            source = record.get("sourceHandle")
-            also_reported_by = record.get("alsoReportedBy")
-            if isinstance(source, str) and source in known_sources:
-                source_counts[source] += 1
-            if isinstance(also_reported_by, list):
-                source_counts.update(
-                    handle
-                    for handle in also_reported_by
-                    if isinstance(handle, str) and handle in known_sources
-                )
-            incidents.append(record)
+                merged_by_id[incident_id] = record
+            base_incidents.append(record)
+
+    for path in delta_files:
+        records = load_jsonl(path, errors)
+        delta_seen_ids = set()
+        delta_previous_key = None
+        for line_number, record in enumerate(records, start=1):
+            validate_record(record, path, line_number, known_sources, errors)
+            if not isinstance(record, dict):
+                continue
+            incident_id = record.get("id")
+            reported_at = record.get("reportedAt")
+            if type(incident_id) is int and isinstance(reported_at, str):
+                if incident_id in delta_seen_ids:
+                    errors.append(f"{path.relative_to(ROOT)}:{line_number}: duplicate incident id {incident_id} in one delta file")
+                delta_seen_ids.add(incident_id)
+                sort_key = (reported_at, incident_id)
+                if delta_previous_key is not None and sort_key < delta_previous_key:
+                    errors.append(f"{path.relative_to(ROOT)}:{line_number}: delta incidents are not sorted")
+                delta_previous_key = sort_key
+                merged_by_id[incident_id] = record
+
+    incidents = sorted(
+        merged_by_id.values(),
+        key=lambda record: (str(record.get("reportedAt")), record.get("id")),
+    )
+    source_counts = Counter()
+    for record in incidents:
+        source = record.get("sourceHandle")
+        also_reported_by = record.get("alsoReportedBy")
+        if isinstance(source, str) and source in known_sources:
+            source_counts[source] += 1
+        if isinstance(also_reported_by, list):
+            source_counts.update(
+                handle
+                for handle in also_reported_by
+                if isinstance(handle, str) and handle in known_sources
+            )
 
     counts = metadata.get("counts")
     if not isinstance(counts, dict):
@@ -209,6 +290,34 @@ def main():
     for field, actual in expected_counts.items():
         if counts.get(field) != actual:
             errors.append(f"data/sources.json: counts.{field} is {counts.get(field)!r}, expected {actual}")
+
+    if isinstance(manifest, dict):
+        manifest_counts = manifest.get("counts")
+        if not isinstance(manifest_counts, dict):
+            errors.append("data/manifest.json: counts must be an object")
+            manifest_counts = {}
+        for field, actual in expected_counts.items():
+            if manifest_counts.get(field) != actual:
+                errors.append(
+                    f"data/manifest.json: counts.{field} is {manifest_counts.get(field)!r}, "
+                    f"expected {actual} from merged base plus delta records"
+                )
+        baseline_counts = manifest.get("baselineCounts")
+        if not isinstance(baseline_counts, dict):
+            errors.append("data/manifest.json: baselineCounts must be an object")
+            baseline_counts = {}
+        expected_baseline = {
+            "total": len(base_incidents),
+            "major": sum(record.get("major") is True for record in base_incidents if isinstance(record, dict)),
+            "indiaRelated": sum(record.get("indiaRelated") is True for record in base_incidents if isinstance(record, dict)),
+            "sources": len(known_sources),
+        }
+        for field, actual in expected_baseline.items():
+            if baseline_counts.get(field) != actual:
+                errors.append(
+                    f"data/manifest.json: baselineCounts.{field} is {baseline_counts.get(field)!r}, "
+                    f"expected {actual} from base records"
+                )
 
     for source in source_rows:
         handle = source["handle"]
@@ -234,20 +343,24 @@ def main():
         subset_records = []
         for subset_path in subset_paths:
             subset_records.extend(load_jsonl(subset_path, errors))
-        expected_records = [record for record in incidents if isinstance(record, dict) and record.get(flag) is True]
+        # Subsets are base snapshot subsets: check them against the base
+        # records only, so a delta sync leaves validation green.
+        expected_records = [record for record in base_incidents if isinstance(record, dict) and record.get(flag) is True]
         if subset_records != expected_records:
             errors.append(
                 f"{', '.join(path.relative_to(ROOT).as_posix() for path in subset_paths)} "
-                f"does not exactly match the primary records with {flag}=true"
+                f"does not exactly match the base records with {flag}=true"
             )
 
     if errors:
         print("\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)
         return 1
 
+    delta_label = "delta file" if len(delta_files) == 1 else "delta files"
     print(
         f"Archive validation passed: {len(incidents):,} incidents, "
-        f"{len(known_sources)} sources, {len(data_files)} primary files."
+        f"{len(known_sources)} sources, {len(base_files)} base files, "
+        f"{len(delta_files)} {delta_label}."
     )
     return 0
 

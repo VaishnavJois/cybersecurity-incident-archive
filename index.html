@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cybersecurity Incident Archive</title>
-<meta name="description" content="Archive of cybersecurity incidents reported by DarkWebInformer, Have I Been Pwned, and BleepingComputer.">
+<meta name="description" content="Archive of cybersecurity incidents reported by DarkWebInformer, Have I Been Pwned, BleepingComputer, and The Hacker News.">
 <style>
   :root {
     --bg: #0e1216;
@@ -475,13 +475,16 @@
 
   <footer>
     <p>Statuses are preserved as reported: a claim or alleged item is not a confirmed breach. Coverage and completeness limits are documented in the repository README and coverage report.</p>
-    <p>Data compiled from @DarkWebInformer, Have I Been Pwned, and BleepingComputer. This page is a static view of the exported dataset in this repository.</p>
+    <p>Data compiled from @DarkWebInformer, Have I Been Pwned, BleepingComputer, and The Hacker News. This page is a static view of the exported dataset in this repository.</p>
   </footer>
 </div>
 
 <script>
 "use strict";
 (function () {
+  // Fallback list, used only if data/manifest.json cannot be loaded.
+  // The manifest lists the frozen base parts first, then one delta file
+  // per routine sync. Records merge by id, with the later record winning.
   var DATA_FILES = [
     "data/incidents-0001.jsonl",
     "data/incidents-0002.jsonl",
@@ -537,35 +540,64 @@
     });
   }
 
+  function manifestFiles(manifest) {
+    if (!manifest || !Array.isArray(manifest.baseFiles) || !manifest.baseFiles.length) return null;
+    var files = manifest.baseFiles.slice();
+    if (Array.isArray(manifest.deltaFiles)) files = files.concat(manifest.deltaFiles);
+    var valid = files.every(function (path) {
+      return typeof path === "string" && /^data\/[A-Za-z0-9._\/-]+\.jsonl$/.test(path) && path.indexOf("..") === -1;
+    });
+    return valid ? files : null;
+  }
+
   function load() {
     els["loading-state"].hidden = false;
     els["error-state"].hidden = true;
     els["results"].hidden = true;
     var done = 0;
-    var total = DATA_FILES.length + 1;
+    var total = null;
     function progress() {
       done += 1;
-      els["loading-detail"].textContent = "Fetching data files, " + done + " of " + total + " loaded.";
+      els["loading-detail"].textContent = total
+        ? "Fetching data files, " + done + " of " + total + " loaded."
+        : "Fetching data files.";
     }
     var sourcesPromise = fetchText("data/sources.json").then(function (text) {
       progress();
       return JSON.parse(text);
     });
-    var dataPromises = DATA_FILES.map(function (path) {
-      return fetchText(path).then(function (text) {
-        progress();
-        return text;
-      });
+    // If the manifest fetch or its shape fails, fall back to the hard-coded
+    // base part list so a partial deploy never breaks the dashboard.
+    var filesPromise = fetchText("data/manifest.json").then(function (text) {
+      progress();
+      return manifestFiles(JSON.parse(text)) || DATA_FILES;
+    }).catch(function () {
+      progress();
+      return DATA_FILES;
     });
-    Promise.all([sourcesPromise].concat(dataPromises)).then(function (parts) {
+    var dataPromise = filesPromise.then(function (files) {
+      total = files.length + 2;
+      els["loading-detail"].textContent = "Fetching data files, " + done + " of " + total + " loaded.";
+      return Promise.all(files.map(function (path) {
+        return fetchText(path).then(function (text) {
+          progress();
+          return text;
+        });
+      }));
+    });
+    Promise.all([sourcesPromise, dataPromise]).then(function (parts) {
       var meta = parts[0];
-      incidents = [];
-      parts.slice(1).forEach(function (text) {
+      var byId = {};
+      parts[1].forEach(function (text) {
         text.split("\n").forEach(function (line) {
           line = line.trim();
-          if (line) incidents.push(JSON.parse(line));
+          if (line) {
+            var row = JSON.parse(line);
+            byId[row.id] = row;
+          }
         });
       });
+      incidents = Object.keys(byId).map(function (id) { return byId[id]; });
       incidents.sort(function (a, b) {
         if (a.reportedAt !== b.reportedAt) return a.reportedAt < b.reportedAt ? 1 : -1;
         return b.id - a.id;
