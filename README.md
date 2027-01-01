@@ -31,13 +31,13 @@ Source incident counts add to more than the total because an incident reported b
 - `data/incidents-india.jsonl`: the subset with `indiaRelated` set to true, in the same order. 725 lines.
 - `data/incidents-major-0001.jsonl` to `data/incidents-major-0003.jsonl`: the subset with `major` set to true, in the same order, split into three parts for GitHub push size limits. 8,893 lines in total. This replaces the single `data/incidents-major.jsonl` file from the first export, which no longer fits in one push.
 - `data/sources.json`: the four tracked sources, archive counts, and the export date.
-- `scripts/validate_archive.py`: dependency-free checks for the export, source counts, and derived subsets. GitHub Actions runs it on pushes and pull requests.
+- `scripts/regenerate_subsets.py`: regenerates the major and India JSONL subsets from the primary incident files. Major records are split into parts below GitHub's push-size limit; obsolete parts are removed. Run it whenever primary records change.\n- `scripts/validate_archive.py`: dependency-free checks for the export, source counts, and derived subsets. GitHub Actions runs the subset freshness check and validator on pushes and pull requests.
 - `docs/coverage-report.md`: how the historical backfill was built, route by route, with its limits. It covers the @DarkWebInformer and @haveibeenpwned backfill; the BleepingComputer sweep is summarised under Coverage above.
 - `docs/historical-india-list.md`: the historical India related incidents as a readable list, from the backfill before BleepingComputer was added.
 
 ## Validation
 
-Run `python3 scripts/validate_archive.py` to check the primary JSONL files, source and archive counts, record ordering and IDs, and the major and India subsets. The same check runs in GitHub Actions for pushes and pull requests.
+After changing primary incident records, run `python3 scripts/regenerate_subsets.py` to rebuild `incidents-major-NNNN.jsonl` and `incidents-india.jsonl`. Then run `python3 scripts/regenerate_subsets.py --check` to verify the committed subsets are current, followed by `python3 scripts/validate_archive.py` to check primary JSONL files, source and archive counts, record ordering and IDs, and subset contents. GitHub Actions runs both checks on pushes and pull requests; it fails with a regeneration command if derived files are stale.
 
 ## Fields
 
