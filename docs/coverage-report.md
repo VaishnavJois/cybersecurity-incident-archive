@@ -215,10 +215,10 @@ items parked undecided rather than imported. Deduplication searches by
 organisation and compares URL, organisation plus date, and headline, updating
 an existing row instead of duplicating it.
 
-Current repository export, 1 January 2027: 33,552 incidents, 8,893 major,
+Current repository export, 1 January 2027: 33,556 incidents, 8,896 major,
 725 India related, and 4 sources. The source-record counts are
 @DarkWebInformer 13,439, @haveibeenpwned 1,068, @BleepingComputer 11,008,
-and @TheHackersNews 9,279. The source counts include cross-source merges, so
+and @TheHackersNews 9,283. The source counts include cross-source merges, so
 they add to more than the total. Since the previous export, 8,220 incidents
 were added (8,216 of them sourced to @TheHackersNews) and 1,065 existing
 records were updated, mostly cross-source merges.

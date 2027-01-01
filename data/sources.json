@@ -1,9 +1,9 @@
 {
   "counts": {
     "indiaRelated": 725,
-    "major": 8893,
+    "major": 8896,
     "sources": 4,
-    "total": 33552
+    "total": 33556
   },
   "exportedAt": "2027-01-01",
   "sources": [
@@ -44,7 +44,7 @@
       "addedAt": "2026-12-31T16:02:12.499Z",
       "handle": "@TheHackersNews",
       "id": 4,
-      "incidentCount": 9279,
+      "incidentCount": 9283,
       "lastCheckedAt": null,
       "notes": "Checked about every 6 hours with the other sources. Major news and any India mention are notified. Added 31 December 2026 after ZeroTier breach was missed by existing sources. X handle @TheHackersNews is a discovery route; thehackernews.com articles are the source of record.",
       "platform": "Web",

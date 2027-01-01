@@ -4,14 +4,14 @@ Archive of cybersecurity incidents compiled from @DarkWebInformer, @haveibeenpwn
 
 ## Counts
 
-- Total incidents: 33,552
-- Major incidents: 8,893
+- Total incidents: 33,556
+- Major incidents: 8,896
 - India related incidents: 725
 - Sources: 4
 - @DarkWebInformer incident count in the archive source record: 13,439, including cross-source merges
 - @haveibeenpwned incident count in the archive source record: 1,068
 - @BleepingComputer incident count in the archive source record: 11,008, including cross-source merges
-- @TheHackersNews incident count in the archive source record: 9,279, including cross-source merges
+- @TheHackersNews incident count in the archive source record: 9,283, including cross-source merges
 
 Source incident counts add to more than the total because an incident reported by more than one source is archived once and recorded against each source that reported it.
 
@@ -27,9 +27,9 @@ Source incident counts add to more than the total because an incident reported b
 ## Files
 
 - `index.html`: the dashboard. It fetches `data/sources.json` and the incident parts below, so it needs no change when counts change, only when the number of parts changes.
-- `data/incidents-0001.jsonl` to `data/incidents-0009.jsonl`: every incident, one JSON object per line, sorted by `reportedAt` ascending, then `id` ascending, split into nine parts for GitHub push size limits. 33,552 lines in total. Concatenate in order to rebuild the full dataset.
+- `data/incidents-0001.jsonl` to `data/incidents-0009.jsonl`: every incident, one JSON object per line, sorted by `reportedAt` ascending, then `id` ascending, split into nine parts for GitHub push size limits. 33,556 lines in total. Concatenate in order to rebuild the full dataset.
 - `data/incidents-india.jsonl`: the subset with `indiaRelated` set to true, in the same order. 725 lines.
-- `data/incidents-major-0001.jsonl` to `data/incidents-major-0003.jsonl`: the subset with `major` set to true, in the same order, split into three parts for GitHub push size limits. 8,893 lines in total. This replaces the single `data/incidents-major.jsonl` file from the first export, which no longer fits in one push.
+- `data/incidents-major-0001.jsonl` to `data/incidents-major-0003.jsonl`: the subset with `major` set to true, in the same order, split into three parts for GitHub push size limits. 8,896 lines in total. This replaces the single `data/incidents-major.jsonl` file from the first export, which no longer fits in one push.
 - `data/sources.json`: the four tracked sources, archive counts, and the export date.
 - `scripts/validate_archive.py`: dependency-free checks for the export, source counts, and derived subsets. GitHub Actions runs it on pushes and pull requests.
 - `docs/coverage-report.md`: how the historical backfill was built, route by route, with its limits. It covers the @DarkWebInformer and @haveibeenpwned backfill; the BleepingComputer sweep is summarised under Coverage above.
