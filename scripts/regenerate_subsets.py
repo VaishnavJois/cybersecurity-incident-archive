@@ -21,7 +21,7 @@ def primary_files():
     return sorted(
         path
         for path in DATA_DIR.glob("incidents-*.jsonl")
-        if re.fullmatch(r"incidents-\\d{4}\\.jsonl", path.name)
+        if re.fullmatch(r"incidents-\d{4}\.jsonl", path.name)
     )
 
 
@@ -47,7 +47,7 @@ def derive_records():
                     raise ValueError(
                         f"{path.relative_to(ROOT)}:{line_number}: incident must be an object"
                     )
-                raw_line = line if line.endswith("\\n") else line + "\\n"
+                raw_line = line if line.endswith("\n") else line + "\n"
                 encoded = raw_line.encode("utf-8")
                 if record.get("major") is True:
                     major.append(encoded)
@@ -87,7 +87,7 @@ def existing_derived_paths():
     return {
         path
         for path in major_paths
-        if re.fullmatch(r"incidents-major-\\d{4}\\.jsonl", path.name)
+        if re.fullmatch(r"incidents-major-\d{4}\.jsonl", path.name)
     } | {DATA_DIR / "incidents-india.jsonl"}
 
 
@@ -123,11 +123,8 @@ def main():
     if args.check:
         if mismatches:
             print("Derived archive subsets are stale:", file=sys.stderr)
-            print("\\n".join(f"  - {item}" for item in mismatches), file=sys.stderr)
-            print(
-                "Run: python3 scripts/regenerate_subsets.py",
-                file=sys.stderr,
-            )
+            print("\n".join(f"  - {item}" for item in mismatches), file=sys.stderr)
+            print("Run: python3 scripts/regenerate_subsets.py", file=sys.stderr)
             return 1
         print(
             f"Derived subsets are current: {len(major):,} major and "
