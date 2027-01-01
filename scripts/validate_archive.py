@@ -220,9 +220,12 @@ def main():
 
     for subset_paths, flag in (
         (
-            (
-                DATA_DIR / "incidents-major-0001.jsonl",
-                DATA_DIR / "incidents-major-0002.jsonl",
+            tuple(
+                sorted(
+                    path
+                    for path in DATA_DIR.glob("incidents-major-*.jsonl")
+                    if re.fullmatch(r"incidents-major-\d{4}\.jsonl", path.name)
+                )
             ),
             "major",
         ),

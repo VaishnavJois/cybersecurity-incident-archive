@@ -1,16 +1,17 @@
 # Cybersecurity Incident Archive
 
-Archive of cybersecurity incidents compiled from @DarkWebInformer, @haveibeenpwned, and @BleepingComputer. This repository is a snapshot export dated 31 December 2026, synced from the live archive. The dashboard is at https://vaishnavjois.github.io/cybersecurity-incident-archive/ and loads its data from the `data` folder in this repository. The live archive continues to be checked and updated about every 6 hours, and this repository is synced daily, so incidents added after 31 December 2026 will not appear here until the next sync.
+Archive of cybersecurity incidents compiled from @DarkWebInformer, @haveibeenpwned, @BleepingComputer, and @TheHackersNews. This repository is a snapshot export dated 1 January 2027, synced from the live archive. The dashboard is at https://vaishnavjois.github.io/cybersecurity-incident-archive/ and loads its data from the `data` folder in this repository. The live archive continues to be checked and updated about every 2 hours, and this repository is synced daily, so incidents added after 1 January 2027 will not appear here until the next sync.
 
 ## Counts
 
-- Total incidents: 25,332
-- Major incidents: 6,936
-- India related incidents: 440
-- Sources: 3
-- @DarkWebInformer incident count in the archive source record: 13,437, including cross-source merges
+- Total incidents: 33,552
+- Major incidents: 8,893
+- India related incidents: 725
+- Sources: 4
+- @DarkWebInformer incident count in the archive source record: 13,439, including cross-source merges
 - @haveibeenpwned incident count in the archive source record: 1,068
-- @BleepingComputer incident count in the archive source record: 11,005, including cross-source merges
+- @BleepingComputer incident count in the archive source record: 11,008, including cross-source merges
+- @TheHackersNews incident count in the archive source record: 9,279, including cross-source merges
 
 Source incident counts add to more than the total because an incident reported by more than one source is archived once and recorded against each source that reported it.
 
@@ -21,14 +22,15 @@ Source incident counts add to more than the total because an incident reported b
 - May 2024 onward: keyword sweep plus a separate India keyword pass in signed-in X search, merged with the DarkWebInformer blog, Mastodon mirror, and Bluesky mirror records already archived.
 - @haveibeenpwned: the Have I Been Pwned breach catalog, 1,067 entries, with added dates from 30 November 2013 to 28 December 2026 and breach dates reaching back to 2007.
 - @BleepingComputer: added 29 December 2026. Security news articles swept from 7 October 2015 to 29 December 2026, with deals, promotions, advertisements, and how-tos excluded. The oldest BleepingComputer incident in this export is dated 13 October 2015. The sweep added 10,853 incidents not already in the archive, after deduplication against the other two sources.
+- @TheHackersNews: added 31 December 2026, after the ZeroTier breach was missed by the existing sources. The Hacker News articles (thehackernews.com) are the source of record, with the X handle as a discovery route. A full historical sweep completed on 31 December 2026, with sponsored and expert-insight pieces excluded and borderline vulnerability items parked undecided rather than imported. Since the previous export, 8,216 new incidents carry @TheHackersNews as their source, and further Hacker News reports merged into existing records.
 
 ## Files
 
 - `index.html`: the dashboard. It fetches `data/sources.json` and the incident parts below, so it needs no change when counts change, only when the number of parts changes.
-- `data/incidents-0001.jsonl` to `data/incidents-0007.jsonl`: every incident, one JSON object per line, sorted by `reportedAt` ascending, then `id` ascending, split into seven parts for GitHub push size limits. 25,332 lines in total. Concatenate in order to rebuild the full dataset.
-- `data/incidents-india.jsonl`: the subset with `indiaRelated` set to true, in the same order. 440 lines.
-- `data/incidents-major-0001.jsonl` and `data/incidents-major-0002.jsonl`: the subset with `major` set to true, in the same order, split into two parts for GitHub push size limits. 6,936 lines in total. This replaces the single `data/incidents-major.jsonl` file from the first export, which no longer fits in one push.
-- `data/sources.json`: the three tracked sources, archive counts, and the export date.
+- `data/incidents-0001.jsonl` to `data/incidents-0009.jsonl`: every incident, one JSON object per line, sorted by `reportedAt` ascending, then `id` ascending, split into nine parts for GitHub push size limits. 33,552 lines in total. Concatenate in order to rebuild the full dataset.
+- `data/incidents-india.jsonl`: the subset with `indiaRelated` set to true, in the same order. 725 lines.
+- `data/incidents-major-0001.jsonl` to `data/incidents-major-0003.jsonl`: the subset with `major` set to true, in the same order, split into three parts for GitHub push size limits. 8,893 lines in total. This replaces the single `data/incidents-major.jsonl` file from the first export, which no longer fits in one push.
+- `data/sources.json`: the four tracked sources, archive counts, and the export date.
 - `scripts/validate_archive.py`: dependency-free checks for the export, source counts, and derived subsets. GitHub Actions runs it on pushes and pull requests.
 - `docs/coverage-report.md`: how the historical backfill was built, route by route, with its limits. It covers the @DarkWebInformer and @haveibeenpwned backfill; the BleepingComputer sweep is summarised under Coverage above.
 - `docs/historical-india-list.md`: the historical India related incidents as a readable list, from the backfill before BleepingComputer was added.
@@ -73,6 +75,7 @@ Completeness is bounded, not proven. Known limits:
 - X search indexing and visibility filtering can hide posts, so signed-in search cannot prove that every post was returned.
 - From May 2024 onward the X sweep used keyword search plus an India keyword pass, not full extraction of every post, so posts matching neither pass can be missing. The blog and mirror records archived earlier cover part of that period, but the blog is a curated subset and the mirrors have gaps.
 - The BleepingComputer sweep covered its security news categories and excluded deals, promotions, advertisements, and how-tos. Borderline articles were parked undecided rather than imported, so some security relevant items can be missing, and deduplication against the other sources can merge distinct reports of the same incident into one record.
+- The Hacker News sweep excluded sponsored and expert-insight pieces, and borderline vulnerability items were parked undecided rather than imported, so some security relevant items can be missing. Deduplication across sources can also merge distinct reports of the same incident into one record.
 - Some records have no captured post URL. Their `sourcePostUrl` is null rather than guessed.
 - Bundled posts naming several victims were split into separate records where victims were named. Where victims were unnamed, the bundle is one record, and identically named unnamed bundles in the same month can merge into a single row during deduplication, so distinct unnamed posts can collapse.
 - India flagging depends on an India signal in the public text. An Indian organisation with no such signal in the post can be missed.

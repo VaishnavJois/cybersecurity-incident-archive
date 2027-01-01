@@ -202,3 +202,28 @@ period. Excluded and borderline material, as well as deduplication that can
 merge distinct reports of the same incident, means the sweep is not a claim
 of complete coverage. The README's Coverage and Completeness sections
 summarise these limits alongside the other sources.
+
+
+## The Hacker News addition and current export, 1 January 2027
+
+@TheHackersNews was added as a fourth source on 31 December 2026, after the
+ZeroTier breach was not covered by the first three sources. The Hacker News
+articles on thehackernews.com are the source of record, with the X handle as a
+discovery route. A full historical sweep completed on 31 December 2026, with
+sponsored and expert-insight pieces excluded and borderline vulnerability
+items parked undecided rather than imported. Deduplication searches by
+organisation and compares URL, organisation plus date, and headline, updating
+an existing row instead of duplicating it.
+
+Current repository export, 1 January 2027: 33,552 incidents, 8,893 major,
+725 India related, and 4 sources. The source-record counts are
+@DarkWebInformer 13,439, @haveibeenpwned 1,068, @BleepingComputer 11,008,
+and @TheHackersNews 9,279. The source counts include cross-source merges, so
+they add to more than the total. Since the previous export, 8,220 incidents
+were added (8,216 of them sourced to @TheHackersNews) and 1,065 existing
+records were updated, mostly cross-source merges.
+
+Coverage is bounded, not proven. Excluded and borderline material, as well as
+deduplication that can merge distinct reports of the same incident, means the
+sweep is not a claim of complete coverage. The README's Coverage and
+Completeness sections summarise these limits alongside the other sources.
