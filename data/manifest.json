@@ -19,12 +19,14 @@
   "baselineDate": "2027-01-01",
   "counts": {
     "indiaRelated": 725,
-    "major": 8896,
+    "major": 8903,
     "sources": 4,
-    "total": 33556
+    "total": 33567
   },
-  "deltaFiles": [],
-  "exportedAt": "2027-01-01",
+  "deltaFiles": [
+    "data/deltas/delta-20270102-0911.jsonl"
+  ],
+  "exportedAt": "2027-01-02",
   "layout": "base-plus-delta",
   "mergeRule": "Load baseFiles in order, then deltaFiles in order. Merge by incident id, with the later record winning. Sort the merged records by reportedAt, then id.",
   "subsetFiles": {

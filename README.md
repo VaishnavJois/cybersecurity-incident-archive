@@ -1,17 +1,17 @@
 # Cybersecurity Incident Archive
 
-Archive of cybersecurity incidents compiled from @DarkWebInformer, @haveibeenpwned, @BleepingComputer, and @TheHackersNews. This repository is a snapshot export dated 1 January 2027, synced from the live archive. The dashboard is at https://vaishnavjois.github.io/cybersecurity-incident-archive/ and loads its data from the `data` folder in this repository. The live archive continues to be checked and updated about every 2 hours, and this repository is synced daily, so incidents added after the export date above will not appear here until the next sync. Routine syncs use the base plus delta layout described under Files, so each one lands as a single commit.
+Archive of cybersecurity incidents compiled from @DarkWebInformer, @haveibeenpwned, @BleepingComputer, and @TheHackersNews. This repository is a snapshot export dated 2 January 2027, synced from the live archive. The dashboard is at https://vaishnavjois.github.io/cybersecurity-incident-archive/ and loads its data from the `data` folder in this repository. The live archive continues to be checked and updated about every 2 hours, and this repository is synced daily, so incidents added after the export date above will not appear here until the next sync. Routine syncs use the base plus delta layout described under Files, so each one lands as a single commit.
 
 ## Counts
 
-- Total incidents: 33,556
-- Major incidents: 8,896
+- Total incidents: 33,567
+- Major incidents: 8,903
 - India related incidents: 725
 - Sources: 4
-- @DarkWebInformer incident count in the archive source record: 13,439, including cross-source merges
+- @DarkWebInformer incident count in the archive source record: 13,448, including cross-source merges
 - @haveibeenpwned incident count in the archive source record: 1,068
-- @BleepingComputer incident count in the archive source record: 11,008, including cross-source merges
-- @TheHackersNews incident count in the archive source record: 9,283, including cross-source merges
+- @BleepingComputer incident count in the archive source record: 11,009, including cross-source merges
+- @TheHackersNews incident count in the archive source record: 9,286, including cross-source merges
 
 Source incident counts add to more than the total because an incident reported by more than one source is archived once and recorded against each source that reported it.
 
@@ -29,7 +29,7 @@ Source incident counts add to more than the total because an incident reported b
 - `index.html`: the dashboard. It fetches `data/manifest.json` and `data/sources.json`, then the base and delta files the manifest lists, merges them by incident `id` with the later record winning, and sorts by `reportedAt`, then `id`. If the manifest cannot be loaded it falls back to the nine base parts, so a partial deploy never breaks the page. It needs no change when counts or deltas change.
 - `data/manifest.json`: the layout index. It lists `baseFiles` in order, then `deltaFiles` in order, with the baseline date and counts, the current merged counts, and the export date.
 - `data/incidents-0001.jsonl` to `data/incidents-0009.jsonl`: the frozen base. Every incident as of the baseline date, 1 January 2027, one JSON object per line, sorted by `reportedAt` ascending, then `id` ascending, split into nine parts for GitHub push size limits. 33,556 lines in total. Routine syncs do not rewrite these files.
-- `data/deltas/delta-YYYYMMDD-HHMM.jsonl` (IST): one delta file per routine sync, holding the full records for incidents new or updated since the previous sync, sorted by `reportedAt` ascending, then `id` ascending. A delta record with an `id` already in the base replaces the base record when merged. There are no delta files yet; the first routine sync after 1 January 2027 adds the first one.
+- `data/deltas/delta-YYYYMMDD-HHMM.jsonl` (IST): one delta file per routine sync, holding the full records for incidents new or updated since the previous sync, sorted by `reportedAt` ascending, then `id` ascending. A delta record with an `id` already in the base replaces the base record when merged. Delta files accumulate between compactions.
 - `data/incidents-india.jsonl`: the base snapshot subset with `indiaRelated` set to true as of the baseline date, in the same order. 725 lines. Delta syncs do not update it; it regenerates at compaction.
 - `data/incidents-major-0001.jsonl` to `data/incidents-major-0003.jsonl`: the base snapshot subset with `major` set to true as of the baseline date, in the same order, split into three parts for GitHub push size limits. 8,896 lines in total. Delta syncs do not update it; it regenerates at compaction. This replaced the single `data/incidents-major.jsonl` file from the first export, which no longer fits in one push.
 - `data/sources.json`: the four tracked sources, current merged archive counts, and the export date.

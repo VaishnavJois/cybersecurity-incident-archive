@@ -1,17 +1,17 @@
 {
   "counts": {
     "indiaRelated": 725,
-    "major": 8896,
+    "major": 8903,
     "sources": 4,
-    "total": 33556
+    "total": 33567
   },
-  "exportedAt": "2027-01-01",
+  "exportedAt": "2027-01-02",
   "sources": [
     {
       "addedAt": "2026-12-28T18:07:25.493Z",
       "handle": "@DarkWebInformer",
       "id": 1,
-      "incidentCount": 13439,
+      "incidentCount": 13448,
       "lastCheckedAt": "2026-12-29T10:24:00.000Z",
       "notes": "Checked about every 6 hours. Major news and any India mention are notified.",
       "platform": "X",
@@ -33,7 +33,7 @@
       "addedAt": "2026-12-29T10:26:58.319Z",
       "handle": "@BleepingComputer",
       "id": 3,
-      "incidentCount": 11008,
+      "incidentCount": 11009,
       "lastCheckedAt": null,
       "notes": "Checked about every 6 hours with the other sources. Major news and any India mention are notified. Added 29 December 2026.",
       "platform": "Web",
@@ -44,7 +44,7 @@
       "addedAt": "2026-12-31T16:02:12.499Z",
       "handle": "@TheHackersNews",
       "id": 4,
-      "incidentCount": 9283,
+      "incidentCount": 9286,
       "lastCheckedAt": null,
       "notes": "Checked about every 6 hours with the other sources. Major news and any India mention are notified. Added 31 December 2026 after ZeroTier breach was missed by existing sources. X handle @TheHackersNews is a discovery route; thehackernews.com articles are the source of record.",
       "platform": "Web",
